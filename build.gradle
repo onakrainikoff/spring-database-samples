@@ -1,0 +1,15 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.on8off'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+
+test {
+    useJUnitPlatform()
+}
