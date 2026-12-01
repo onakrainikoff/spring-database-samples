@@ -28,8 +28,8 @@ public class Element extends BaseEntity<Long> {
     private ElementGroup elementGroup;
 
     @Type(JsonNodeBinaryType.class)
-    @Column(name = "json", columnDefinition = "jsonb", nullable = false)
-    private JsonNode json = JsonNodeFactory.instance.objectNode();
+    @Column(name = "metadata", columnDefinition = "jsonb", nullable = false)
+    private JsonNode metadata = JsonNodeFactory.instance.objectNode();
 
     @Type(PostgreSQLHStoreType.class)
     @Column(name = "properties", columnDefinition = "hstore", nullable = false)

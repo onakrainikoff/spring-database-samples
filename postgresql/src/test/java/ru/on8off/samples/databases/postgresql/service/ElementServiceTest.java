@@ -1,16 +1,10 @@
 package ru.on8off.samples.databases.postgresql.service;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
-import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
@@ -86,18 +80,18 @@ class ElementServiceTest {
         element.setElementGroup(elementGroup);
         var newElement = elementService.create(element);
         assertNotNull(newElement);
-        assertNotNull(newElement.getJson());
+        assertNotNull(newElement.getMetadata());
 
         ObjectNode json = new ObjectMapper().createObjectNode();
         json.put("testField1", 1);
         json.put("testField2", "Test");
-        element.setJson(json);
+        element.setMetadata(json);
 
         newElement = elementService.create(element);
         assertNotNull(newElement);
-        assertNotNull(newElement.getJson());
-        assertEquals(1, newElement.getJson().get("testField1").asInt());
-        assertEquals("Test", newElement.getJson().get("testField2").asString());
+        assertNotNull(newElement.getMetadata());
+        assertEquals(1, newElement.getMetadata().get("testField1").asInt());
+        assertEquals("Test", newElement.getMetadata().get("testField2").asString());
     }
 
     @Test

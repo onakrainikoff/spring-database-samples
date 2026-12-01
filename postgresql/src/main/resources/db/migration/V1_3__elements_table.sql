@@ -7,7 +7,7 @@ create table elements(
     element_group integer not null,
     name varchar(500) not null,
     properties hstore not null default ''::hstore ,
-    json jsonb not null default '{}'::jsonb,
+    metadata jsonb not null default '{}'::jsonb,
     tags varchar[] not null default '{}',
     constraint elements_to_element_groups foreign key (element_group) references element_groups(id)
 );
