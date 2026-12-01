@@ -4,7 +4,7 @@ create table elements(
     created_at timestamptz not null default clock_timestamp(),
     updated_at timestamptz not null default clock_timestamp(),
     version bigint not null default 0,
-    element_group integer not null,
+    element_group bigint not null,
     name varchar(500) not null,
     properties hstore not null default ''::hstore ,
     metadata jsonb not null default '{}'::jsonb,
