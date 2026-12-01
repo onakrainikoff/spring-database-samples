@@ -1,2 +1,3 @@
 rootProject.name = 'spring-database-samples'
 include 'postgresql'
+include 'mysql'
