@@ -4,7 +4,7 @@ import ru.on8off.samples.databases.postgresql.repository.jpa.entity.ElementGroup
 
 public record ElementGroupSummary(
         ElementGroupType type,
-        Integer id,
+        Long id,
         String name,
         Long elementCount
 ) {}

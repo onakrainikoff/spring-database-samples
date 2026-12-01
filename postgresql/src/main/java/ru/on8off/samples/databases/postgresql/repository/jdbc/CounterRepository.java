@@ -25,7 +25,7 @@ public class CounterRepository {
     }
 
 
-    public Counter get(Integer id) {
+    public Counter get(Long id) {
         String sql = "SELECT id, created_at, updated_at, name, value FROM counters WHERE id = :id";
 
         return jdbcClient.sql(sql)
@@ -34,7 +34,7 @@ public class CounterRepository {
                 .optional().orElse(null);
     }
 
-    public Counter getForUpdate(Integer id) {
+    public Counter getForUpdate(Long id) {
         String sql = """
             SELECT id, created_at, updated_at, name, value
             FROM counters
@@ -47,7 +47,7 @@ public class CounterRepository {
                 .optional().orElse(null);
     }
 
-    public Counter update(Integer id, String name, Long value) {
+    public Counter update(Long id, String name, Long value) {
         String sql = """
                 UPDATE counters
                 SET name = :name, value = :value
@@ -64,7 +64,7 @@ public class CounterRepository {
     }
 
 
-    public Long increment(Integer id, long delta) {
+    public Long increment(Long id, long delta) {
         String sql = """
                 UPDATE counters
                 SET value = value + :delta
@@ -80,7 +80,7 @@ public class CounterRepository {
     }
 
 
-    public boolean delete(Integer id) {
+    public boolean delete(Long id) {
         String sql = "DELETE FROM counters WHERE id = :id";
 
         int rowsAffected = jdbcClient.sql(sql)

@@ -11,7 +11,7 @@ import java.util.Objects;
 
 @Getter @Setter
 public class Counter {
-    private Integer id;
+    private Long id;
     private ZonedDateTime createdAt;
     private ZonedDateTime updatedAt;
     private String name;
@@ -30,7 +30,7 @@ public class Counter {
         this.value = value;
     }
 
-    public Counter(Integer id, String name, Long value) {
+    public Counter(Long id, String name, Long value) {
         this.id = id;
         this.name = name;
         this.value = value;
@@ -38,7 +38,7 @@ public class Counter {
 
     public static final RowMapper<Counter> ROW_MAPPER = (rs, rowNum) -> {
         Counter counter = new Counter();
-        counter.setId(rs.getInt("id"));
+        counter.setId(rs.getLong("id"));
 
         OffsetDateTime createdAt = rs.getObject("created_at", OffsetDateTime.class);
         if (createdAt != null) {

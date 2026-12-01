@@ -1,6 +1,6 @@
 --- Creat table for ElementGroup entity
 create table element_groups(
-    id serial primary key not null,
+    id bigint generated always as identity primary key,
     created_at timestamptz not null default clock_timestamp(),
     updated_at timestamptz not null default clock_timestamp(),
     version bigint not null default 0,

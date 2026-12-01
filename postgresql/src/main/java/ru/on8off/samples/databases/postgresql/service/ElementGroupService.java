@@ -32,7 +32,7 @@ public class ElementGroupService {
         return elementGroupRepository.findAll(filter, pageable);
     }
 
-    public ElementGroup getById(Integer id){
+    public ElementGroup getById(Long id){
         return elementGroupRepository.findById(id).orElse(null);
     }
 
@@ -62,7 +62,7 @@ public class ElementGroupService {
     }
 
     @Transactional
-    public void delete(Integer id){
+    public void delete(Long id){
         elementGroupRepository.deleteById(id);
     }
 

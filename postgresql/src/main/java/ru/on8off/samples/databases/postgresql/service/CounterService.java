@@ -18,7 +18,7 @@ public class CounterService {
         return counterRepository.create(newCounter.getName(), newCounter.getValue());
     }
     @Transactional(readOnly = true)
-    public Counter getById(Integer id) {
+    public Counter getById(Long id) {
         return counterRepository.get(id);
     }
 
@@ -32,7 +32,7 @@ public class CounterService {
     }
 
     @Transactional
-    public Counter getAndUpdate(Integer id, Function<Counter,Counter> updatedSupplier) {
+    public Counter getAndUpdate(Long id, Function<Counter,Counter> updatedSupplier) {
         Counter current = counterRepository.getForUpdate(id);
         if (current == null) {
             throw new RuntimeException("Counter not foud: id=" + id);
@@ -42,7 +42,7 @@ public class CounterService {
     }
 
     @Transactional
-    public Long increment(Integer id, long delta) {
+    public Long increment(Long id, long delta) {
         Long value = counterRepository.increment(id, delta);
         if (value == null) {
             throw new RuntimeException("Counter not foud: id=" + id);
@@ -51,7 +51,7 @@ public class CounterService {
     }
 
     @Transactional
-    public boolean delete(Integer id) {
+    public boolean delete(Long id) {
         return counterRepository.delete(id);
     }
 

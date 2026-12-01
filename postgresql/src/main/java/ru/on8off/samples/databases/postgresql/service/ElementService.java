@@ -17,26 +17,24 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@Transactional(readOnly = true)
 public class ElementService {
     @Autowired
     private ElementRepository elementRepository;
 
-    @Transactional(readOnly = true)
     public Page<Element> find(String filter, Pageable pageable) {
         return find(RSQLJPASupport.toSpecification(filter), pageable);
     }
 
-    @Transactional(readOnly = true)
     public Page<Element> find(Specification<Element> filter, Pageable pageable) {
         return elementRepository.findAll(filter, pageable);
     }
 
-    @Transactional(readOnly = true)
-    public Element getById(Integer id){
+    public Element getById(Long id){
         return elementRepository.findById(id).orElse(null);
     }
 
-    @Transactional(readOnly = true)
+
     public List<Element> getByName(String name){
         return elementRepository.findElementsByName(name);
     }
@@ -57,7 +55,7 @@ public class ElementService {
     }
 
     @Transactional
-    public void delete(Integer id){
+    public void delete(Long id){
         elementRepository.deleteById(id);
     }
 }

@@ -1,6 +1,6 @@
 --- Creat table for Counter entity
 create table counters(
-    id serial primary key not null,
+    id bigint generated always as identity primary key,
     created_at timestamptz not null default clock_timestamp(),
     updated_at timestamptz not null default clock_timestamp(),
     name varchar(500) not null,

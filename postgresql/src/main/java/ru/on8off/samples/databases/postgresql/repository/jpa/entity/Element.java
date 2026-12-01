@@ -17,7 +17,7 @@ import java.util.Map;
 @Entity
 @Table(name = "elements")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-public class Element extends BaseEntity<Integer> {
+public class Element extends BaseEntity<Long> {
 
     @Column(name = "name", nullable = false)
     private String name;
