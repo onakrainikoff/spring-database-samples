@@ -8,7 +8,7 @@ import org.hibernate.annotations.Generated;
 import org.hibernate.generator.EventType;
 import org.hibernate.proxy.HibernateProxy;
 
-import java.time.ZonedDateTime;
+import java.time.Instant;
 import java.util.Objects;
 
 
@@ -23,12 +23,12 @@ public abstract class BaseEntity<ID>{
 
     @Generated(event = EventType.INSERT)
     @Column(name = "created_at", nullable = false, insertable = false, updatable = false)
-    protected ZonedDateTime createdAt;
+    protected Instant createdAt;
 
 
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
     @Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
-    protected ZonedDateTime updatedAt;
+    protected Instant updatedAt;
 
     @Version
     @Generated(event = {EventType.INSERT, EventType.UPDATE})
@@ -38,7 +38,12 @@ public abstract class BaseEntity<ID>{
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "(id=" + id + ")";
+        return getClass().getSimpleName() + "(" +
+                "id=" + id +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ", version=" + version +
+                ")";
     }
 
     @Override
