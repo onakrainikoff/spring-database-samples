@@ -4,7 +4,7 @@ import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
 
 public record ElementGroupSummary(
         ElementGroupType type,
-        Integer id,
+        Long id,
         String name,
         Long elementCount
 ) {}

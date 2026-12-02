@@ -12,7 +12,7 @@ import ru.on8off.samples.databases.mysql.repository.jpa.projections.ElementGroup
 import java.util.List;
 
 @Repository
-public interface ElementGroupRepository extends JpaRepository<ElementGroup, Integer>, JpaSpecificationExecutor<ElementGroup> {
+public interface ElementGroupRepository extends JpaRepository<ElementGroup, Long>, JpaSpecificationExecutor<ElementGroup> {
 
     ElementGroup findElementGroupByName(String name);
 

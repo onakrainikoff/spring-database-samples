@@ -12,7 +12,7 @@ import lombok.Setter;
 @Entity
 @Table(name = "element_groups")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
-public class ElementGroup extends BaseEntity<Integer> {
+public class ElementGroup extends BaseEntity<Long> {
 
     @Column(name = "name", nullable = false)
     private String name;

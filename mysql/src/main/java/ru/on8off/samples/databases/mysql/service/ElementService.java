@@ -32,7 +32,7 @@ public class ElementService {
     }
 
     @Transactional(readOnly = true)
-    public Element getById(Integer id){
+    public Element getById(Long id){
         return elementRepository.findById(id).orElse(null);
     }
 
@@ -57,7 +57,7 @@ public class ElementService {
     }
 
     @Transactional
-    public void delete(Integer id){
+    public void delete(Long id){
         elementRepository.deleteById(id);
     }
 }
