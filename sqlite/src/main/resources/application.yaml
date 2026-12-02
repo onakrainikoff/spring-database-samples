@@ -1,0 +1,45 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+spring:
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    # transaction_mode=IMMEDIATE — prevents immediate SQLITE_BUSY errors on write
+    # journal_mode=WAL — enables concurrent reads and writes
+    # synchronous=NORMAL — optimal balance between durability and speed in WAL mode
+    # busy_timeout=10000 — waits up to 10 seconds for lock release
+    # foreign_keys=ON — enforces foreign key constraints
+    url: jdbc:sqlite:./build/app.db?transaction_mode=IMMEDIATE&journal_mode=WAL&synchronous=NORMAL&busy_timeout=10000&foreign_keys=ON
+  hikari:
+    pool-name: SqliteHikariPool
+    # 1 connection eliminates thread contention for the DB file at the pool level.
+    # Increase up to 5 if you have heavy concurrent reads (with @Transactional(readOnly = true))
+    maximum-pool-size: 5
+    connection-timeout: 60000
+    # Session-level pragmas not supported via JDBC URL parameters:
+    # temp_store=MEMORY — keeps temporary tables and sorting in RAM
+    # cache_size=-16000 — allocates ~16 MB of page cache per connection
+    # mmap_size=268435456 — enables up to 256 MB of memory-mapped I/O for faster reads
+    connection-init-sql: >
+      PRAGMA temp_store = MEMORY;
+      PRAGMA cache_size = -16000;
+      PRAGMA mmap_size = 268435456;
+  jpa:
+    # Explicitly set dialect so Hibernate does not fail on non-standard SQLite metadata
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        timezone:
+          default_storage: NORMALIZE
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+
+scheduled:
+  keyvalue:
+    cleanup:
+      enabled: false
+      cron: "0 0 0 * * *"

@@ -2,6 +2,9 @@
 Examples of working with various databases in Spring Boot:
 
 - [PostgreSQL](postgresql/README.md)
+- [MySQL](mysql/README.md)
+- [SQLite](sqlite/README.md)
+
 
 ## TODO list:
 - mysql
