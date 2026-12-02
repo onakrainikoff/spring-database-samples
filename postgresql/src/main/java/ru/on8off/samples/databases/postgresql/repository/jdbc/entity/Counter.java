@@ -3,6 +3,8 @@ package ru.on8off.samples.databases.postgresql.repository.jdbc.entity;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.jdbc.core.RowMapper;
+
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -12,8 +14,8 @@ import java.util.Objects;
 @Getter @Setter
 public class Counter {
     private Long id;
-    private ZonedDateTime createdAt;
-    private ZonedDateTime updatedAt;
+    private Instant createdAt;
+    private Instant updatedAt;
     private String name;
     private Long value = 0L;
 
@@ -42,12 +44,12 @@ public class Counter {
 
         OffsetDateTime createdAt = rs.getObject("created_at", OffsetDateTime.class);
         if (createdAt != null) {
-            counter.setCreatedAt(createdAt.atZoneSameInstant(ZoneId.systemDefault()));
+            counter.setCreatedAt(createdAt.toInstant());
         }
 
         OffsetDateTime updatedAt = rs.getObject("updated_at", OffsetDateTime.class);
         if (updatedAt != null) {
-            counter.setUpdatedAt(updatedAt.atZoneSameInstant(ZoneId.systemDefault()));
+            counter.setUpdatedAt(updatedAt.toInstant());
         }
 
         counter.setName(rs.getString("name"));
@@ -57,7 +59,11 @@ public class Counter {
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "(id=" + id + ")";
+        return getClass().getSimpleName() + "(" +
+                "id=" + id +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ")";
     }
 
     @Override
