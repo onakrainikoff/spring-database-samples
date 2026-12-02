@@ -5,17 +5,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.CounterRepository;
 import ru.on8off.samples.databases.sqlite.repository.entity.Counter;
-import ru.on8off.samples.databases.sqlite.repository.entity.LocalDateTimeConverter;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Service
 @Transactional(readOnly = true)
 public class CounterService {
     @Autowired
     private CounterRepository counterRepository;
-    @Autowired
-    private LocalDateTimeConverter localDateTimeConverter;
 
     public Long get(String key) {
         return counterRepository.findById(key).map(Counter::getValue).orElse(0L);
@@ -26,7 +23,7 @@ public class CounterService {
         return counterRepository.incrementAndGet(
                 key,
                 delta,
-                localDateTimeConverter.convertToDatabaseColumn(LocalDateTime.now())
+                Instant.now().toString()
         ).getValue();
     }
 
@@ -39,7 +36,7 @@ public class CounterService {
         return counterRepository.incrementAndGet(
                 key,
                 delta,
-                localDateTimeConverter.convertToDatabaseColumn(LocalDateTime.now())
+                Instant.now().toString()
         );
     }
 

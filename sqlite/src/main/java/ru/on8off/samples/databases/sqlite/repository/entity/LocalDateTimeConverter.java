@@ -5,33 +5,21 @@ import jakarta.persistence.Converter;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.temporal.ChronoUnit;
+
 
 
 @Converter(autoApply = true)
 @Component
-public class LocalDateTimeConverter implements AttributeConverter<LocalDateTime, Long> {
+public class LocalDateTimeConverter implements AttributeConverter<Instant, String> {
 
     @Override
-    public Long convertToDatabaseColumn(LocalDateTime attribute) {
-        if (attribute == null) {
-            return null;
-        }
-        return attribute.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+    public String convertToDatabaseColumn(Instant instant) {
+        return instant == null ? null : instant.toString();
     }
 
     @Override
-    public LocalDateTime convertToEntityAttribute(Long dbData) {
-        if (dbData == null) {
-            return null;
-        }
-        return LocalDateTime.ofInstant(Instant.ofEpochMilli(dbData), ZoneId.systemDefault());
-    }
-
-    public LocalDateTime truncate(LocalDateTime localDateTime) {
-        return localDateTime.truncatedTo(ChronoUnit.MILLIS);
+    public Instant convertToEntityAttribute(String dbData) {
+        return dbData == null ? null : Instant.parse(dbData);
     }
 
 }

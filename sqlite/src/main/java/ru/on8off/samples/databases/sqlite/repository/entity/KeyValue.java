@@ -12,7 +12,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.Objects;
 
 @Entity
@@ -27,21 +27,21 @@ public class KeyValue {
 
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     @Column(name = "expires_at")
-    private LocalDateTime expiresAt;
+    private Instant expiresAt;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "value", columnDefinition = "TEXT", nullable = false)
     private JsonNode value = JsonNodeFactory.instance.objectNode();
 
 
-    public KeyValue(String key, JsonNode value, LocalDateTime expiresAt) {
+    public KeyValue(String key, JsonNode value, Instant expiresAt) {
         this.key = key;
         this.value = value;
         this.expiresAt = expiresAt;
@@ -49,7 +49,11 @@ public class KeyValue {
 
     @Override
     public String toString() {
-        return getClass().getSimpleName() + "(key=" + key + ")";
+        return getClass().getSimpleName() + "(" +
+                "key=" + key +
+                ", createdAt=" + createdAt +
+                ", updatedAt=" + updatedAt +
+                ")";
     }
 
     @Override

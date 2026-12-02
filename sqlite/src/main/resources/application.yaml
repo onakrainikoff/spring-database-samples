@@ -7,7 +7,7 @@ spring:
     # synchronous=NORMAL — optimal balance between durability and speed in WAL mode
     # busy_timeout=10000 — waits up to 10 seconds for lock release
     # foreign_keys=ON — enforces foreign key constraints
-    url: jdbc:sqlite:./build/app.db?transaction_mode=IMMEDIATE&journal_mode=WAL&synchronous=NORMAL&busy_timeout=10000&foreign_keys=ON
+    url: jdbc:sqlite:./build/app.db?transaction_mode=IMMEDIATE&journal_mode=WAL&synchronous=NORMAL&busy_timeout=10000&foreign_keys=ON&date_class=TEXT
   hikari:
     pool-name: SqliteHikariPool
     # 1 connection eliminates thread contention for the DB file at the pool level.
@@ -30,9 +30,8 @@ spring:
       ddl-auto: validate
     properties:
       hibernate:
-        timezone:
-          default_storage: NORMALIZE
-  flyway:
+        jdbc:
+          time_zone: UTC
     enabled: true
     locations: classpath:db/migration
     baseline-on-migrate: true

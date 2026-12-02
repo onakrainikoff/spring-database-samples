@@ -7,19 +7,21 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.on8off.samples.databases.sqlite.repository.entity.KeyValue;
 
+import java.time.Instant;
 import java.util.List;
 
 @Repository
 public interface KeyValueRepository extends JpaRepository<KeyValue, String> {
 
     @Modifying
-    @Query(value = """
-        DELETE FROM key_values
-        WHERE key IN (
-            SELECT key FROM key_values
-            WHERE expires_at IS NOT NULL AND expires_at <= :now
-            LIMIT :batchSize
-        )
-        """, nativeQuery = true)
-    int deleteExpiredBatch(@Param("now") long now, @Param("batchSize") int batchSize);
+    @Query("""
+    DELETE FROM KeyValue kv
+    WHERE kv.key IN (
+        SELECT sub.key FROM KeyValue sub
+        WHERE sub.expiresAt IS NOT NULL AND sub.expiresAt <= :now
+        ORDER BY sub.expiresAt ASC
+        LIMIT :batchSize
+    )
+    """)
+    int deleteExpiredBatch(@Param("now") Instant now, @Param("batchSize") int batchSize);
 }

@@ -7,6 +7,8 @@ import org.springframework.stereotype.Repository;
 import ru.on8off.samples.databases.sqlite.repository.entity.Counter;
 import ru.on8off.samples.databases.sqlite.repository.entity.Element;
 
+import java.time.Instant;
+
 
 @Repository
 public interface CounterRepository extends JpaRepository<Counter, String> {
@@ -19,5 +21,5 @@ public interface CounterRepository extends JpaRepository<Counter, String> {
             updated_at = excluded.updated_at
         RETURNING *
         """, nativeQuery = true)
-    Counter incrementAndGet(@Param("key") String key, @Param("delta") long delta, @Param("now") long nowNanos);
+    Counter incrementAndGet(@Param("key") String key, @Param("delta") long delta, @Param("now") String now);
 }

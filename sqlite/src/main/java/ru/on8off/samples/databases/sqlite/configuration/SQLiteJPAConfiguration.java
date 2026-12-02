@@ -4,17 +4,13 @@ import jakarta.persistence.EntityManagerFactory;
 import org.hibernate.Session;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.auditing.DateTimeProvider;
 import org.springframework.orm.jpa.EntityManagerHolder;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-import ru.on8off.samples.databases.sqlite.repository.entity.LocalDateTimeConverter;
 
 import java.sql.Statement;
-import java.time.LocalDateTime;
-import java.util.Optional;
 
 @Configuration
 public class SQLiteJPAConfiguration {
@@ -45,11 +41,6 @@ public class SQLiteJPAConfiguration {
                 }
             }
         };
-    }
-
-    @Bean
-    public DateTimeProvider millisDateTimeProvider(LocalDateTimeConverter localDateTimeConverter) {
-        return () -> Optional.of(localDateTimeConverter.truncate(LocalDateTime.now()));
     }
 
 }
