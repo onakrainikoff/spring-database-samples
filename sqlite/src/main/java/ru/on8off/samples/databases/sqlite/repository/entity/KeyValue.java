@@ -4,11 +4,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.type.SqlTypes;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
 
@@ -17,7 +16,6 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "key_values")
-@EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor
 @Getter @Setter
 public class KeyValue {
@@ -25,15 +23,15 @@ public class KeyValue {
     @Column(name = "key", nullable = false, updatable = false, length = 255)
     private String key;
 
-    @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false, columnDefinition = "text")
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false, secondPrecision = 3)
     private Instant createdAt;
 
-    @LastModifiedDate
-    @Column(name = "updated_at", nullable = false, columnDefinition = "text")
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false, secondPrecision = 3)
     private Instant updatedAt;
 
-    @Column(name = "expires_at", columnDefinition = "text")
+    @Column(name = "expires_at", secondPrecision = 3)
     private Instant expiresAt;
 
     @JdbcTypeCode(SqlTypes.JSON)

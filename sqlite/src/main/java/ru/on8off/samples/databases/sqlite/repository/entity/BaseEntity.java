@@ -4,17 +4,15 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.proxy.HibernateProxy;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
 import java.util.Objects;
 
 
 @MappedSuperclass
-@EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor @Getter @Setter
 public abstract class BaseEntity {
 
@@ -23,13 +21,13 @@ public abstract class BaseEntity {
     @Column(name = "id", nullable = false, columnDefinition = "integer")
     protected Long id;
 
-    @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false, columnDefinition = "text")
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false, secondPrecision = 3)
     private Instant createdAt;
 
 
-    @LastModifiedDate
-    @Column(name = "updated_at", nullable = false, columnDefinition = "text")
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false, secondPrecision = 3)
     private Instant updatedAt;
 
     @Version

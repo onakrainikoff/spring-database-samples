@@ -4,16 +4,14 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 import java.util.Objects;
 
 @Entity
 @Table(name = "counters")
-@EntityListeners(AuditingEntityListener.class)
 @NoArgsConstructor
 @Getter @Setter
 public class Counter {
@@ -21,12 +19,12 @@ public class Counter {
     @Column(name = "key", nullable = false, updatable = false, length = 255)
     private String key;
 
-    @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false, columnDefinition = "text")
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false, secondPrecision = 3)
     private Instant createdAt;
 
-    @LastModifiedDate
-    @Column(name = "updated_at", nullable = false, columnDefinition = "text")
+    @UpdateTimestamp
+    @Column(name = "updated_at", nullable = false, secondPrecision = 3)
     private Instant updatedAt;
 
     @Column(name = "value", nullable = false)
