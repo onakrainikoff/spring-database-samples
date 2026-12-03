@@ -1,4 +1,4 @@
-package ru.on8off.samples.databases.postgresql.repository.jpa.projections;
+package ru.on8off.samples.databases.postgresql.repository.jpa.projection;
 
 import ru.on8off.samples.databases.postgresql.repository.jpa.entity.ElementGroupType;
 

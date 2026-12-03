@@ -1,4 +1,4 @@
---- Creat table for ElementGroup entity
+--- Create table for ElementGroup entity
 create table element_groups(
     id bigint generated always as identity primary key,
     created_at timestamptz not null default clock_timestamp(),

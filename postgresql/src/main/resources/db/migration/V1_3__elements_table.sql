@@ -1,4 +1,4 @@
---- Creat table for Element entity
+--- Create table for Element entity
 create table elements(
     id bigint generated always as identity primary key,
     created_at timestamptz not null default clock_timestamp(),

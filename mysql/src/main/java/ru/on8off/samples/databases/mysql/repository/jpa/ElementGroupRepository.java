@@ -7,7 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.mysql.repository.jpa.projections.ElementGroupSummary;
+import ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary;
 
 import java.util.List;
 
@@ -20,7 +20,7 @@ public interface ElementGroupRepository extends JpaRepository<ElementGroup, Long
     List<ElementGroup> findElementGroupsByType(@Param("type") ElementGroupType elementGroupType);
 
     @Query("""
-            SELECT new ru.on8off.samples.databases.mysql.repository.jpa.projections.ElementGroupSummary(
+            SELECT new ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary(
                 g.type,
                 g.id,
                 g.name,

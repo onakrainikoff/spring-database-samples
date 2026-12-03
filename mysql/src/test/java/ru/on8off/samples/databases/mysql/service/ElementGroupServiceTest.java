@@ -12,9 +12,8 @@ import ru.on8off.samples.databases.mysql.repository.jpa.ElementRepository;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.Element;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.mysql.repository.jpa.projections.ElementGroupSummary;
+import ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary;
 
-import java.time.ZonedDateTime;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;

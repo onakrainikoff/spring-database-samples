@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.mysql.repository.jpa.ElementGroupRepository;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.mysql.repository.jpa.projections.ElementGroupSummary;
+import ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary;
 
 import java.util.List;
 import java.util.Objects;

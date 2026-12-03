@@ -12,7 +12,7 @@ import ru.on8off.samples.databases.postgresql.repository.jpa.ElementRepository;
 import ru.on8off.samples.databases.postgresql.repository.jpa.entity.Element;
 import ru.on8off.samples.databases.postgresql.repository.jpa.entity.ElementGroup;
 import ru.on8off.samples.databases.postgresql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.postgresql.repository.jpa.projections.ElementGroupSummary;
+import ru.on8off.samples.databases.postgresql.repository.jpa.projection.ElementGroupSummary;
 
 import java.util.UUID;
 

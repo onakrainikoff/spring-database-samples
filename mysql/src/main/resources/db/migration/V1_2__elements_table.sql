@@ -1,4 +1,4 @@
--- Creat table for Element entity
+-- Create table for Element entity
 create table elements(
     id bigint auto_increment primary key,
     created_at timestamp(6) not null default current_timestamp(6),
@@ -17,7 +17,7 @@ CREATE TRIGGER trg_elements_version
 BEFORE UPDATE ON elements
 FOR EACH ROW
 BEGIN
-    IF NOT (OLD.element_group <=> NEW.element_group AND OLD.name <=> NEW.name AND OLD.metadata <=> NEW.metadata) THEN
+    IF NOT (OLD.element_group <=> NEW.element_group AND OLD.name <=> NEW.name AND OLD.metadata <=> NEW.metadata AND OLD.tags <=> NEW.tags) THEN
         SET NEW.version = OLD.version + 1;
     END IF;
 END;

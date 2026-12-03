@@ -1,4 +1,4 @@
--- Creat table for Counter entity
+-- Create table for Counter entity
 create table counters(
     id bigint auto_increment primary key,
     created_at timestamp(6) not null default current_timestamp(6),

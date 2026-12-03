@@ -22,4 +22,3 @@ Examples of working with various databases in Spring Boot
 - clickhouse
 - mongodb
 - prometheus
-- two-datasources

@@ -2,7 +2,7 @@
 
 This project demonstrates examples of working with MySQL in Spring Boot using specific data types and features of this DBMS.
 
-## Используются
+## Used technologies
 
 - **SpringBoot 4.x**
 - **Spring Data JPA 4.x**
@@ -11,13 +11,13 @@ This project demonstrates examples of working with MySQL in Spring Boot using sp
 - **MySQL 9.7**
 - **Java 25**
 
-## Features Demonstrated
+## Features demonstrated
 
 - Working with `Spring Data JPA` (package `ru.on8off.samples.databases.mysql.repository.jpa`); 
 - Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing at database level ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/BaseEntity.java));
 - Optimistic locking (`@Version`) managed at the database level ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/BaseEntity.java));
 - Working with MySQL-specific data types: `json`, `json as array` ([Element.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/Element.java));
-- Working with `Projections` ([ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/projections/ElementGroupSummary.java))
+- Working with `Projections` ([ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/projection/ElementGroupSummary.java))
 - Working with `RSQL` Specification builder ([ElementGroupService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementGroupService.java))
 - Working with `Spring JdbcClient` (package `ru.on8off.samples.databases.mysql.repository.jdbc`);
 - Pessimistic locking using `SELECT FOR UPDATE` ([CounterRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jdbc/CounterRepository.java));

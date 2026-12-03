@@ -1,4 +1,4 @@
--- Creat table for KeyValue entity
+-- Create table for KeyValue entity
 create table key_values(
     `key` text not null primary key,
     created_at timestamp not null,

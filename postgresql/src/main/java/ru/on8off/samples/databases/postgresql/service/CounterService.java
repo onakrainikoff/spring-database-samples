@@ -26,7 +26,7 @@ public class CounterService {
     @Transactional
     public Counter update(Counter updatedCounter) {
         if (counterRepository.getForUpdate(updatedCounter.getId()) == null) {
-            throw new RuntimeException("Counter not foud: id=" + updatedCounter.getId());
+            throw new RuntimeException("Counter not found: id=" + updatedCounter.getId());
         }
         return counterRepository.update(updatedCounter.getId(), updatedCounter.getName(), updatedCounter.getValue());
     }
@@ -35,7 +35,7 @@ public class CounterService {
     public Counter getAndUpdate(Long id, Function<Counter,Counter> updatedSupplier) {
         Counter current = counterRepository.getForUpdate(id);
         if (current == null) {
-            throw new RuntimeException("Counter not foud: id=" + id);
+            throw new RuntimeException("Counter not found: id=" + id);
         }
         Counter updated = updatedSupplier.apply(current);
         return counterRepository.update(updated.getId(), updated.getName(), updated.getValue());
@@ -45,7 +45,7 @@ public class CounterService {
     public Long increment(Long id, long delta) {
         Long value = counterRepository.increment(id, delta);
         if (value == null) {
-            throw new RuntimeException("Counter not foud: id=" + id);
+            throw new RuntimeException("Counter not found: id=" + id);
         }
         return value;
     }

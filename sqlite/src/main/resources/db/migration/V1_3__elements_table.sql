@@ -1,4 +1,4 @@
--- Creat table for Element entity
+-- Create table for Element entity
 create table elements(
     id integer not null primary key autoincrement,
     created_at timestamp not null,

@@ -49,7 +49,7 @@ public class ElementService {
         Element currentElement = elementRepository.findById(updatedElement.getId())
                 .orElseThrow(() -> new EntityNotFoundException("Element not found: id=" + updatedElement.getId()));
         if(!Objects.equals(currentElement.getVersion(), updatedElement.getVersion())) {
-            throw new ObjectOptimisticLockingFailureException(ElementGroup.class, updatedElement.getId());
+            throw new ObjectOptimisticLockingFailureException(Element.class, updatedElement.getId());
         }
         return elementRepository.saveAndFlush(updatedElement);
     }

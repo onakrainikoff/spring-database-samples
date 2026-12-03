@@ -1,4 +1,4 @@
---- Creat table for Counter entity
+--- Create table for Counter entity
 create table counters(
     id bigint generated always as identity primary key,
     created_at timestamptz not null default clock_timestamp(),

@@ -1,4 +1,4 @@
-package ru.on8off.samples.databases.mysql.repository.jpa.projections;
+package ru.on8off.samples.databases.mysql.repository.jpa.projection;
 
 import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
 

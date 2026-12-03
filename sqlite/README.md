@@ -2,14 +2,14 @@
 
 This project demonstrates examples of working with SQLite in Spring Boot.
 
-## Используются
+## Used technologies
 
 - **SpringBoot 4.x**
 - **Spring Data JPA 4.x**
 - **SQLite 3.54**
 - **Java 25**
 
-## Features Demonstrated
+## Features demonstrated
 
 - Working with `Spring Data JPA` (package `ru.on8off.samples.databases.sqlite.repository`); 
 - Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by Hibernate ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/BaseEntity.java));

@@ -1,16 +1,16 @@
-# Any SQL DataBases
+# Any SQL Databases
 
 This project demonstrates examples of working with any SQL databases in Spring Boot without using specific data types and features of particular DBMS.
 
-## Используются
+## Used technologies
 
 - **SpringBoot 4.x**
 - **Spring Data JPA 4.x**
 - **RSQL JPA Specification 7.x**
 - **PostgreSQL 19, MySQL 9.7, MSSQL 2025, Oracle 23, SQLite 3.54**
 - **Java 25**
-- 
-## Features Demonstrated
+
+## Features demonstrated
 
 - Working with `Spring Data JPA` and `Hibernate` (package `ru.on8off.samples.databases.anysql.repository`); 
 - Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Hibernate` ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java));
@@ -30,7 +30,7 @@ gradle any-sql-db:clean any-sql-db:test -Dspring.profiles.active=sqlite-host # p
 
 Profiles `*-container` use testcontainers, `*-host` use host run DBs.
 
-## Run DataBases in Docker in host
+## Run Databases in Docker in host
 
 **PostgreSQL**
 
