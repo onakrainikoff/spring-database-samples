@@ -1,0 +1,22 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+testcontainers:
+  mysql:
+    image: mysql:9.7
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: MySQLPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 5000
+      idle-timeout: 300000
+      max-lifetime: 1500000
+      keepalive-time: 120000
+  jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC

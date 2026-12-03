@@ -1,0 +1,6 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+spring:
+  profiles:
+    default: sqlite-host
+    # postgres-container, mysql-container, mssql-container, oracle-container
+    # sqlite-host, postgres-host, mysql-host, mssql-host, oracle-host
