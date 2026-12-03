@@ -21,5 +21,5 @@ public interface CounterRepository extends JpaRepository<Counter, String> {
             updated_at = excluded.updated_at
         RETURNING *
         """, nativeQuery = true)
-    Counter incrementAndGet(@Param("key") String key, @Param("delta") long delta, @Param("now") String now);
+    Counter incrementAndGet(@Param("key") String key, @Param("delta") long delta, @Param("now") Instant now);
 }

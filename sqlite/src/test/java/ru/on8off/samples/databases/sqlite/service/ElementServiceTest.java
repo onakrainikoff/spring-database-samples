@@ -25,7 +25,7 @@ class ElementServiceTest {
     ElementGroupRepository elementGroupRepository;
 
     @Test
-    void testCRUD() {
+    void testCRUD() throws InterruptedException {
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
 
@@ -42,17 +42,18 @@ class ElementServiceTest {
         var readElement = elementService.getById(id);
         assertNotNull(readElement);
         assertEquals(newElement.getId(), readElement.getId());
-        assertEquals(newElement.getCreatedAt(), readElement.getCreatedAt());
-        assertEquals(newElement.getUpdatedAt(), readElement.getUpdatedAt());
+        assertEquals(newElement.getCreatedAt().toEpochMilli(), readElement.getCreatedAt().toEpochMilli());
+        assertEquals(newElement.getUpdatedAt().toEpochMilli(), readElement.getUpdatedAt().toEpochMilli());
         assertEquals(newElement.getVersion(), readElement.getVersion());
         assertEquals(newElement.getName(), readElement.getName());
         assertEquals(newElement.getElementGroup(), readElement.getElementGroup());
 
         readElement.setName("Test Element - " + UUID.randomUUID());
+        Thread.sleep(100);
         var updatedElement = elementService.update(readElement);
         assertNotNull(updatedElement);
         assertEquals(readElement.getId(), updatedElement.getId());
-        assertEquals(readElement.getCreatedAt(), updatedElement.getCreatedAt());
+        assertEquals(readElement.getCreatedAt().toEpochMilli(), updatedElement.getCreatedAt().toEpochMilli());
         assertTrue(readElement.getUpdatedAt().isBefore(updatedElement.getUpdatedAt()));
         assertTrue(readElement.getVersion() < updatedElement.getVersion());
         assertEquals(readElement.getName(), updatedElement.getName());

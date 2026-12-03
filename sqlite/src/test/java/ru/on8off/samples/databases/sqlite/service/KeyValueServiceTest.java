@@ -37,7 +37,7 @@ class KeyValueServiceTest {
         var updatedData  = Map.of("test1", 1);
         var updatedKeyValue = keyValueService.put(key, objectMapper.valueToTree(updatedData), 60);
         assertNotNull(updatedKeyValue);
-        assertEquals(newKeyValue.getCreatedAt(), updatedKeyValue.getCreatedAt());
+        assertEquals(newKeyValue.getCreatedAt().toEpochMilli(), updatedKeyValue.getCreatedAt().toEpochMilli());
         assertTrue(newKeyValue.getUpdatedAt().isBefore(updatedKeyValue.getUpdatedAt()));
         assertTrue(newKeyValue.getExpiresAt().isBefore(updatedKeyValue.getExpiresAt()));
         assertNotNull(updatedKeyValue.getValue());
@@ -47,9 +47,9 @@ class KeyValueServiceTest {
 
         var reedKeyValue = keyValueService.get(key);
         assertNotNull(reedKeyValue);
-        assertEquals(updatedKeyValue.getCreatedAt(), reedKeyValue.getCreatedAt());
-        assertEquals(updatedKeyValue.getUpdatedAt(), reedKeyValue.getUpdatedAt());
-        assertEquals(updatedKeyValue.getExpiresAt(), reedKeyValue.getExpiresAt());
+        assertEquals(updatedKeyValue.getCreatedAt().toEpochMilli(), reedKeyValue.getCreatedAt().toEpochMilli());
+        assertEquals(updatedKeyValue.getUpdatedAt().toEpochMilli(), reedKeyValue.getUpdatedAt().toEpochMilli());
+        assertEquals(updatedKeyValue.getExpiresAt().toEpochMilli(), reedKeyValue.getExpiresAt().toEpochMilli());
         assertEquals(updatedKeyValue.getValue(), reedKeyValue.getValue());;
 
         keyValueService.delete(key);

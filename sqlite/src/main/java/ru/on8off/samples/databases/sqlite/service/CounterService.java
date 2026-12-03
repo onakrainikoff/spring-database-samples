@@ -23,7 +23,7 @@ public class CounterService {
         return counterRepository.incrementAndGet(
                 key,
                 delta,
-                Instant.now().toString()
+                Instant.now()
         ).getValue();
     }
 
@@ -36,7 +36,7 @@ public class CounterService {
         return counterRepository.incrementAndGet(
                 key,
                 delta,
-                Instant.now().toString()
+                Instant.now()
         );
     }
 

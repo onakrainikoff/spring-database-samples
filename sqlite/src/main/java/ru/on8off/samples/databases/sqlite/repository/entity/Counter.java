@@ -20,11 +20,11 @@ public class Counter {
     private String key;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false, secondPrecision = 3)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false, secondPrecision = 3)
+    @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
     @Column(name = "value", nullable = false)

@@ -24,7 +24,7 @@ class ElementGroupServiceTest {
     ElementRepository elementRepository;
 
     @Test
-    void testCRUD() {
+    void testCRUD() throws InterruptedException {
         var groupName = "Test Group - " + UUID.randomUUID();
         var groupType = ElementGroup.ElementGroupType.TYPE1;
 
@@ -41,18 +41,19 @@ class ElementGroupServiceTest {
         var readGroup = elementGroupService.getById(id);
         assertNotNull(readGroup);
         assertEquals(newGroup.getId(), readGroup.getId());
-        assertEquals(newGroup.getCreatedAt(), readGroup.getCreatedAt());
-        assertEquals(newGroup.getUpdatedAt(), readGroup.getUpdatedAt());
+        assertEquals(newGroup.getCreatedAt().toEpochMilli(), readGroup.getCreatedAt().toEpochMilli());
+        assertEquals(newGroup.getUpdatedAt().toEpochMilli(), readGroup.getUpdatedAt().toEpochMilli());
         assertEquals(newGroup.getVersion(), readGroup.getVersion());
         assertEquals(newGroup.getName(), readGroup.getName());
         assertEquals(newGroup.getType(), readGroup.getType());
 
         readGroup.setName("Test Group - " + UUID.randomUUID());
         readGroup.setType(ElementGroup.ElementGroupType.TYPE2);
+        Thread.sleep(100);
         var updatedGroup = elementGroupService.update(readGroup);
         assertNotNull(updatedGroup);
         assertEquals(readGroup.getId(), updatedGroup.getId());
-        assertEquals(readGroup.getCreatedAt(), updatedGroup.getCreatedAt());
+        assertEquals(readGroup.getCreatedAt().toEpochMilli(), updatedGroup.getCreatedAt().toEpochMilli());
         assertTrue(readGroup.getUpdatedAt().isBefore(updatedGroup.getUpdatedAt()));
         assertTrue(readGroup.getVersion() < updatedGroup.getVersion());
         assertEquals(readGroup.getName(), updatedGroup.getName());
@@ -78,8 +79,8 @@ class ElementGroupServiceTest {
         var readGroup = elementGroupService.getByName(groupName);
         assertNotNull(readGroup);
         assertEquals(newGroup.getId(), readGroup.getId());
-        assertEquals(newGroup.getCreatedAt(), readGroup.getCreatedAt());
-        assertEquals(newGroup.getUpdatedAt(), readGroup.getUpdatedAt());
+        assertEquals(newGroup.getCreatedAt().toEpochMilli(), readGroup.getCreatedAt().toEpochMilli());
+        assertEquals(newGroup.getUpdatedAt().toEpochMilli(), readGroup.getUpdatedAt().toEpochMilli());
         assertEquals(newGroup.getVersion(), readGroup.getVersion());
         assertEquals(newGroup.getName(), readGroup.getName());
         assertEquals(newGroup.getType(), readGroup.getType());

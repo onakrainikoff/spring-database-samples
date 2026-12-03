@@ -24,14 +24,14 @@ public class KeyValue {
     private String key;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false, secondPrecision = 3)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at", nullable = false, secondPrecision = 3)
+    @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    @Column(name = "expires_at", secondPrecision = 3)
+    @Column(name = "expires_at")
     private Instant expiresAt;
 
     @JdbcTypeCode(SqlTypes.JSON)

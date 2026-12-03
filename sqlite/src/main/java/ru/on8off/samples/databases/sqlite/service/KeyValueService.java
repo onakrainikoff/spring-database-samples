@@ -7,8 +7,6 @@ import ru.on8off.samples.databases.sqlite.repository.KeyValueRepository;
 import ru.on8off.samples.databases.sqlite.repository.entity.KeyValue;
 import tools.jackson.databind.JsonNode;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 
 
 @Service
@@ -29,7 +27,7 @@ public class KeyValueService {
     public KeyValue put(String key, JsonNode value, Integer ttlSec) {
         Instant expiresAt;
         if (ttlSec != null && ttlSec > 0) {
-            expiresAt = Instant.now().plusSeconds(ttlSec).truncatedTo(ChronoUnit.MILLIS);
+            expiresAt = Instant.now().plusSeconds(ttlSec);
         } else {
             expiresAt = null;
         }
