@@ -12,7 +12,7 @@ import org.testcontainers.utility.DockerImageName;
 public class TestcontainersConfiguration {
 
     @Bean
-    @Profile("test-containers")
+    @Profile("mysql-container")
     @ServiceConnection
     public MySQLContainer postgresContainer(@Value("${testcontainers.mysql.image}") String image) {
         return new MySQLContainer(DockerImageName.parse(image))
