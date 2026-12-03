@@ -12,7 +12,7 @@ import org.testcontainers.utility.DockerImageName;
 public class TestcontainersConfiguration {
 
     @Bean
-    @Profile("test-containers")
+    @Profile("postgres-container")
     @ServiceConnection
     public PostgreSQLContainer postgresContainer(@Value("${testcontainers.postgres.image}") String image) {
         return new PostgreSQLContainer(DockerImageName.parse(image));

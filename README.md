@@ -8,12 +8,8 @@ Examples of working with various databases in Spring Boot
 - [SQLite](sqlite/README.md)
 
 
-
 ## TODO list:
-- mysql
-- h2
-- sqlite
-- any-sql-db
+
 - redis
 - aerospike
 - memcached
@@ -22,5 +18,4 @@ Examples of working with various databases in Spring Boot
 - clickhouse
 - mongodb
 - prometheus
-- two-db-configuration
-- multy-db-configuration
+- two-datasources

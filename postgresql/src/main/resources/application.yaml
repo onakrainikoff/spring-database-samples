@@ -1,9 +1,9 @@
 # Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/postgres
-    username: postgres
-    password: postgres
+    url: #
+    username: #
+    password: #
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: PostgreSQLPool
