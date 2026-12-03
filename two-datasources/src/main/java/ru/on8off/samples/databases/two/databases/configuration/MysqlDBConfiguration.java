@@ -10,7 +10,6 @@ import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
-import org.springframework.context.annotation.Primary;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
@@ -47,7 +46,6 @@ public class MysqlDBConfiguration {
     }
 
 
-    @Primary
     @Bean(name = "mysqlJpaProperties")
     @ConfigurationProperties("datasources.mysql.jpa")
     public Map<String, Object> mysqlJpaProperties() {
