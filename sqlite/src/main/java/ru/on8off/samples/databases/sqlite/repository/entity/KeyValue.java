@@ -26,18 +26,18 @@ public class KeyValue {
     private String key;
 
     @CreatedDate
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false, columnDefinition = "text")
     private Instant createdAt;
 
     @LastModifiedDate
-    @Column(name = "updated_at", nullable = false)
+    @Column(name = "updated_at", nullable = false, columnDefinition = "text")
     private Instant updatedAt;
 
-    @Column(name = "expires_at")
+    @Column(name = "expires_at", columnDefinition = "text")
     private Instant expiresAt;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "value", columnDefinition = "TEXT", nullable = false)
+    @Column(name = "value", columnDefinition = "text", nullable = false)
     private JsonNode value = JsonNodeFactory.instance.objectNode();
 
 

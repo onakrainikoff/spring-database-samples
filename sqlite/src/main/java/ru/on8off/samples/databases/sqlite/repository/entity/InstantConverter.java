@@ -10,7 +10,7 @@ import java.time.Instant;
 
 @Converter(autoApply = true)
 @Component
-public class LocalDateTimeConverter implements AttributeConverter<Instant, String> {
+public class InstantConverter implements AttributeConverter<Instant, String> {
 
     @Override
     public String convertToDatabaseColumn(Instant instant) {

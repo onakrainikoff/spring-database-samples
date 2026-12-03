@@ -1,8 +1,8 @@
 -- Creat table for ElementGroup entity
 create table element_groups(
     id integer not null primary key autoincrement,
-    created_at timestamp not null,
-    updated_at timestamp not null,
+    created_at text not null,
+    updated_at text not null,
     version bigint not null,
     type text not null,
     name text not null
