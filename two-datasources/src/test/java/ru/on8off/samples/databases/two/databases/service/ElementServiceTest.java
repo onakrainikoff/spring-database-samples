@@ -3,6 +3,7 @@ package ru.on8off.samples.databases.two.databases.service;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import ru.on8off.samples.databases.two.databases.repository.postgres.entity.Element;
 import tools.jackson.databind.ObjectMapper;
@@ -13,6 +14,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+@Import(TestcontainersConfiguration.class)
 class ElementServiceTest {
     @Autowired
     ElementService elementService;

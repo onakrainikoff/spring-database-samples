@@ -1,8 +1,8 @@
 datasources:
   postgres:
-    url: jdbc:postgresql://localhost:5432/postgres
-    username: postgres
-    password: postgres
+    url: #
+    username: #
+    password: #
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: PostgreSQLPool
@@ -12,10 +12,17 @@ datasources:
       idle-timeout: 300000
       max-lifetime: 1500000
       keepalive-time: 120000
+    jpa:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+      hibernate.hbm2ddl.auto: validate
+      hibernate.show_sql: true
+      hibernate.format_sql: true
+      hibernate.physical_naming_strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+      hibernate.implicit_naming_strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
   mysql:
-    url: jdbc:mysql://localhost:3306/app_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    username: root
-    password: root
+    url: #
+    username: #
+    password: #
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       pool-name: MySQLPool
@@ -25,3 +32,10 @@ datasources:
       idle-timeout: 300000
       max-lifetime: 1500000
       keepalive-time: 120000
+    jpa:
+      hibernate.dialect: org.hibernate.dialect.MySQLDialect
+      hibernate.hbm2ddl.auto: validate
+      hibernate.show_sql: true
+      hibernate.format_sql: true
+      hibernate.physical_naming_strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+      hibernate.implicit_naming_strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
