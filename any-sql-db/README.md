@@ -15,7 +15,7 @@ This project demonstrates examples of working with any SQL databases in Spring B
 - Working with `Spring Data JPA` and `Hibernate` (package `ru.on8off.samples.databases.anysql.repository`); 
 - Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Hibernate` ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java));
 - Optimistic locking (`@Version`) managed by`Hibernate` ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java));
-- Working with specific data types: `json`, `json as array` ([Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java));
+- Independent work with `JSON` and `JSON_ARRAY` types ([Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java));
 - Working with `Projections` ([ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/anysql/repository/projection/ElementGroupSummary.java))
 - Working with `RSQL` Specification builder ([ElementGroupService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementGroupService.java))
 - Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/anysql/service/TestcontainersConfiguration.java))
