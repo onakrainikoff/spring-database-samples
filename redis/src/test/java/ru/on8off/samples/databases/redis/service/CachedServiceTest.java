@@ -13,6 +13,7 @@ import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -49,5 +50,26 @@ class CachedServiceTest {
         });
         assertEquals("2", result);
         assertEquals(2, counter.get());
+    }
+
+    @Test
+    void getById2() {
+        var id2 = "test-cache-"+ UUID.randomUUID();
+        var counter2 = new AtomicLong();
+        var result2 = cachedService.getById2(id2, (_)-> {
+            counter2.incrementAndGet();
+            return Map.of("p1", "1");
+        });
+        assertEquals(1, counter2.get());
+        assertEquals(Map.of("p1", "1"), result2);
+
+
+        result2 = cachedService.getById2(id2, (_)-> {
+            counter2.incrementAndGet();
+            return Map.of("p1", "2");
+        });
+        assertEquals(1, counter2.get());
+        assertEquals(Map.of("p1", "1"), result2);
+
     }
 }

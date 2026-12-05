@@ -1,68 +1,82 @@
 package ru.on8off.samples.databases.redis.repository;
 
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.Getter;
-import org.springframework.data.redis.connection.RedisConnectionFactory;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer;
-import org.springframework.data.redis.serializer.StringRedisSerializer;
-import tools.jackson.databind.DefaultTyping;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
 import tools.jackson.databind.DeserializationFeature;
-import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
-import tools.jackson.databind.jsontype.PolymorphicTypeValidator;
 
 import java.time.Duration;
 import java.util.Objects;
 
 
 /**
- * Keys pattern: {applicationPrefix}:key-values:{entityPrefix}:{entityId}
+ * Keys pattern: {applicationPrefix}:key-values:{entityId}
  * Examples:
- *  example-application:key-values:user-session:id123456789
- *  example-application:key-values:settings:prod
+ *  example-application:key-values:user-session-id123456789
+ *  example-application:key-values:settings-prod
  *
  */
+@Component
 @Getter
-public class KeyValuesRepository<T> {
+public class KeyValuesRepository {
     private final String applicationPrefix;
     private static final String repositoryPrefix = "key-values";
-    private final String entityPrefix;
     private final String keyPrefix;
-    private final RedisTemplate<String, T> redisTemplate;
+    private final StringRedisTemplate redisTemplate;
+    private final JsonMapper jsonMapper;
 
-    public KeyValuesRepository(String applicationPrefix, String entityPrefix, RedisConnectionFactory connectionFactory) {
+    public KeyValuesRepository(
+            @Value("${spring.application.name}") String applicationPrefix,
+            StringRedisTemplate redisTemplate
+    ) {
         this.applicationPrefix = applicationPrefix;
-        this.entityPrefix = entityPrefix;
-        this.keyPrefix = "%s:%s:%s:".formatted(applicationPrefix, repositoryPrefix, entityPrefix) + "%s";
-        redisTemplate = dafautlRedisTemplate(connectionFactory);
-    }
-
-    public KeyValuesRepository(String applicationPrefix, String entityPrefix, RedisTemplate<String, T> redisTemplate) {
-        this.applicationPrefix = applicationPrefix;
-        this.entityPrefix = entityPrefix;
-        this.keyPrefix = "%s:%s:%s:".formatted(applicationPrefix, repositoryPrefix, entityPrefix) + "%s";
+        this.keyPrefix = "%s:%s:".formatted(applicationPrefix, repositoryPrefix) + "%s";
         this.redisTemplate = redisTemplate;
+        this.jsonMapper = JsonMapper.builder()
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .build();
     }
 
 
-    public T get(String entityId){
+    public <T> T get(String entityId, Class<T> clazz){
         String key = getKeyFor(entityId);
-        return redisTemplate.opsForValue().get(key);
+        String value =  redisTemplate.opsForValue().get(key);
+        if (value == null) {
+            return null;
+        }
+        return jsonMapper.readValue(value, clazz);
     }
 
 
-    public void put(String entityId, T entity, Integer ttlSec) {
+    public <T> T get(String entityId, ParameterizedTypeReference<T> typeReference) {
+        String key = getKeyFor(entityId);
+        String value =  redisTemplate.opsForValue().get(key);
+        if (value == null) {
+            return null;
+        }
+        JavaType javaType = jsonMapper.getTypeFactory().constructType(typeReference.getType());
+        return jsonMapper.readValue(value, javaType);
+    }
+
+
+    public void put(String entityId, Object entity) {
+        put(entityId, entity, null);
+    }
+
+    public void put(String entityId, Object entity, Integer ttlSec) {
         String key = getKeyFor(entityId);
         Duration ttl = getTtl(ttlSec);
+        String value = jsonMapper.writeValueAsString(entity);
         if(ttl == null) {
-            redisTemplate.opsForValue().set(key, entity);
+            redisTemplate.opsForValue().set(key, value);
         } else {
-            redisTemplate.opsForValue().set(key, entity, ttl);
+            redisTemplate.opsForValue().set(key, value, ttl);
         }
     }
-
 
     public void delete(String entityId){
         String key = getKeyFor(entityId);
@@ -87,41 +101,5 @@ public class KeyValuesRepository<T> {
             return Duration.ofSeconds(ttlSec);
         }
     }
-
-    private ObjectMapper defaultEntityObjectMapper() {
-        PolymorphicTypeValidator typeValidator = BasicPolymorphicTypeValidator.builder()
-                .allowIfSubType(Object.class)
-                .build();
-        return JsonMapper.builder()
-                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                .activateDefaultTyping(
-                        typeValidator,
-                        DefaultTyping.NON_FINAL,
-                        JsonTypeInfo.As.PROPERTY
-                )
-                .build();
-    }
-
-
-
-    private RedisTemplate<String, T> dafautlRedisTemplate(RedisConnectionFactory connectionFactory) {
-        RedisTemplate<String, T> template = new RedisTemplate<>();
-        template.setConnectionFactory(connectionFactory);
-        StringRedisSerializer stringSerializer = new StringRedisSerializer();
-        PolymorphicTypeValidator typeValidator = BasicPolymorphicTypeValidator.builder()
-                .allowIfSubType(Object.class)
-                .build();
-        GenericJacksonJsonRedisSerializer jsonSerializer = GenericJacksonJsonRedisSerializer.builder()
-                .enableDefaultTyping(typeValidator)
-                .customize(mapperBuilder -> mapperBuilder
-                        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
-                )
-                .build();
-        template.setKeySerializer(stringSerializer);
-        template.setValueSerializer(jsonSerializer);
-        template.afterPropertiesSet();
-        return template;
-    }
-
 
 }
