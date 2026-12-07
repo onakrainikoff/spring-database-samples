@@ -12,7 +12,7 @@ import java.util.Objects;
 
 
 /**
- * Keys pattern: {applicationPrefix}:key-values:{repositoryName}:{entityId}
+ * Keys pattern: {applicationPrefix}:key-values:{repositoryName}:{id}
  * Examples:
  *  example-application:key-values:user-session-id123456789
  *  example-application:key-values:settings-prod
@@ -65,8 +65,8 @@ public class KeyValuesRepository <T> {
     }
 
 
-    public T get(String entityId){
-        String key = getKeyFor(entityId);
+    public T get(String id){
+        String key = getKeyFor(id);
         String value =  redisTemplate.opsForValue().get(key);
         if (value == null) {
             return null;
@@ -76,12 +76,12 @@ public class KeyValuesRepository <T> {
 
 
 
-    public void put(String entityId, T entity) {
-        put(entityId, entity, null);
+    public void put(String id, T entity) {
+        put(id, entity, null);
     }
 
-    public void put(String entityId, T entity, Integer ttlSec) {
-        String key = getKeyFor(entityId);
+    public void put(String id, T entity, Integer ttlSec) {
+        String key = getKeyFor(id);
         Duration ttl = getTtl(ttlSec);
         if(ttl == null) {
             redisTemplate.opsForValue().set(key, objectToJson(entity));
@@ -95,15 +95,20 @@ public class KeyValuesRepository <T> {
         redisTemplate.delete(key);
     }
 
-    public Duration getExpire(String entityId){
-        String key = getKeyFor(entityId);
-        Long expireAt =redisTemplate.getExpire(key);
+    public Duration getExpire(String id){
+        String key = getKeyFor(id);
+        Long expireAt = redisTemplate.getExpire(key);
         return expireAt == null || expireAt < 1 ? null : Duration.ofSeconds(expireAt);
     }
 
-    private String getKeyFor(String entityId) {
-        Objects.requireNonNull(entityId, "Param 'entityId' must not be null");
-        return keyPrefix.formatted(entityId);
+    public boolean isExist(String id) {
+        String key = getKeyFor(id);
+        return redisTemplate.hasKey(key);
+    }
+
+    private String getKeyFor(String id) {
+        Objects.requireNonNull(id, "Param 'id' must not be null");
+        return keyPrefix.formatted(id);
     }
 
     private Duration getTtl(Integer ttlSec) {

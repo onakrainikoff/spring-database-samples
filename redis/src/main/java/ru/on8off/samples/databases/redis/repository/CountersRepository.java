@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Keys pattern: {applicationPrefix}:counters:{counterId}
+ * Keys pattern: {applicationPrefix}:counters:{id}
  * Examples:
  *  example-application:counters:user-sessions-count
  *  example-application:counters:user-session-id123456789
@@ -33,18 +33,22 @@ public class CountersRepository {
         this.redisTemplate = redisTemplate;
     }
 
-    public Long get(String counterId){
-        String key = getKeyFor(counterId);
+    public Long get(String id){
+        String key = getKeyFor(id);
         String rawValue = redisTemplate.opsForValue().get(key);
         return Optional.ofNullable(rawValue).map(Long::parseLong).orElse(0L);
     }
 
-    public Long increment(String counterId, long delta) {
-        return increment(counterId, delta, null);
+    public Long increment(String id, Integer ttlSec) {
+        return addAndGet(id, 1L, ttlSec);
     }
 
-    public Long increment(String counterId, long delta, Integer ttlSec) {
-        String key = getKeyFor(counterId);
+    public long decrement(String id, Integer ttlSec) {
+        return addAndGet(id, -1L, ttlSec);
+    }
+
+    public Long addAndGet(String id, long delta, Integer ttlSec) {
+        String key = getKeyFor(id);
         Duration ttl = getTtl(ttlSec);
         Long count = redisTemplate.opsForValue().increment(key, delta);
         if (ttl == null) {
@@ -55,17 +59,35 @@ public class CountersRepository {
         return count;
     }
 
-    public void delete(String counterId){
-        String key = getKeyFor(counterId);
+    public void set(String id, long value, Integer ttlSec) {
+        String key = getKeyFor(id);
+        Duration ttl = getTtl(ttlSec);
+        if(ttl == null) {
+            redisTemplate.opsForValue().set(key, String.valueOf(value));
+        } else {
+            redisTemplate.opsForValue().set(key, String.valueOf(value), ttl);
+        }
+    }
+
+    public void reset(String id, Integer ttlSec){
+        set(id, 0L, ttlSec);
+    }
+
+    public void delete(String id){
+        String key = getKeyFor(id);
         redisTemplate.delete(key);
     }
 
-    public Duration getExpire(String counterId){
-        String key = getKeyFor(counterId);
+    public Duration getExpire(String id){
+        String key = getKeyFor(id);
         Long expireAt =redisTemplate.getExpire(key);
         return expireAt == null || expireAt < 1 ? null : Duration.ofSeconds(expireAt);
     }
 
+    public boolean isExist(String id) {
+        String key = getKeyFor(id);
+        return redisTemplate.hasKey(key);
+    }
 
     private String getKeyFor(String counterId) {
         Objects.requireNonNull(counterId, "Param 'counterId' must not be null");

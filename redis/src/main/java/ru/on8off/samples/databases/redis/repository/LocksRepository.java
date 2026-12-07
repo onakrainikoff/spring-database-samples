@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Keys pattern: {applicationPrefix}:locks:{lockId}
+ * Keys pattern: {applicationPrefix}:locks:{id}
  * Examples:
  *  example-application:locks:user-creation-id123456789
  *
@@ -32,13 +32,13 @@ public class LocksRepository {
         this.redissonClient = redissonClient;
     }
 
-    public RLock getLock(String lockId) {
-        String key = getKeyFor(lockId);
+    public RLock getLock(String id) {
+        String key = getKeyFor(id);
         return redissonClient.getLock(key);
     }
 
-    public boolean doWithLock(String lockId, long waiteMs, Runnable runnable) {
-        RLock lock = getLock(lockId);
+    public boolean doWithLock(String id, long waiteMs, Runnable runnable) {
+        RLock lock = getLock(id);
         try {
             boolean isLocked = lock.tryLock(waiteMs, TimeUnit.MILLISECONDS);
             if (!isLocked) {
@@ -54,12 +54,12 @@ public class LocksRepository {
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException("The thread is interrupted while waiting for a lock for lockId=" + lockId, e);
+            throw new RuntimeException("The thread is interrupted while waiting for a lock for id=" + id, e);
         }
     }
 
-    private String getKeyFor(String lockId) {
-        Objects.requireNonNull(lockId, "Param 'lockId' must not be null");
-        return keyPrefix.formatted(lockId);
+    private String getKeyFor(String id) {
+        Objects.requireNonNull(id, "Param 'id' must not be null");
+        return keyPrefix.formatted(id);
     }
 }

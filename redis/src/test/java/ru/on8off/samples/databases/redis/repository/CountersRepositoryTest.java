@@ -21,9 +21,9 @@ class CountersRepositoryTest {
     void testCRUD() {
         var counterId = "test-counter-"+ UUID.randomUUID();
         assertEquals(0, repository.get(counterId));
-        assertEquals(1, repository.increment(counterId, 1));
-        assertEquals(3, repository.increment(counterId, 2));
-        assertEquals(10, repository.increment(counterId, 7, 10));
+        assertEquals(1, repository.increment(counterId, null));
+        assertEquals(3, repository.addAndGet(counterId, 2L, null));
+        assertEquals(10, repository.addAndGet(counterId, 7L, 10));
         assertEquals(10, repository.get(counterId));
 
         assertNotNull(repository.getExpire(counterId));
