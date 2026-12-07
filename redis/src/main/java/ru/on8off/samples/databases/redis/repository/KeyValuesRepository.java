@@ -37,7 +37,7 @@ public class KeyValuesRepository <T> {
     ) {
         this.applicationPrefix = applicationPrefix;
         this.repositoryName = repositoryName;
-        this.keyPrefix = "%s:%s:".formatted(applicationPrefix, repositoryPrefix) + "%s";
+        this.keyPrefix = "%s:%s:%s".formatted(applicationPrefix, repositoryPrefix, repositoryName) + "%s";
         this.redisTemplate = redisTemplate;
         this.jsonMapper = JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
