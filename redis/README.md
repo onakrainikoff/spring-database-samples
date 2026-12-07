@@ -6,6 +6,7 @@ This project demonstrates examples of working with Redis in Spring Boot using sp
 
 - **SpringBoot 4.x**
 - **Spring Data Redis 4.x**
+- **Spring Cache**
 - **Redisson 4.x**
 - **Bucket4j**
 - **Java 25**
