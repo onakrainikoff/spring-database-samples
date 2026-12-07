@@ -12,7 +12,7 @@ Examples of working with various databases in Spring Boot
 
 - [Redis](redis/README.md)
 
-## Configurations
+## Other
 
 - [Two DataSources](two-datasources/README.md)
 
@@ -21,12 +21,14 @@ Examples of working with various databases in Spring Boot
 
 - aerospike
 - memcached
-- hazelcast
+
 - zookeeper
 
 - cassandra
 - clickhouse
 
 - mongodb
+
+- Elasticsearch
 
 - prometheus

@@ -7,6 +7,7 @@ This project demonstrates examples of working with Redis in Spring Boot using sp
 - **SpringBoot 4.x**
 - **Spring Data Redis 4.x**
 - **Redisson 4.x**
+- **Bucket4j**
 - **Java 25**
 
 ## Features demonstrated
@@ -14,6 +15,7 @@ This project demonstrates examples of working with Redis in Spring Boot using sp
 - Working with `key-value` with JSON serialization: [KeyValuesRepository.java](src/main/java/ru/on8off/samples/databases/redis/repository/KeyValuesRepository.java)
 - Working with `counters`: [CountersRepository.java](src/main/java/ru/on8off/samples/databases/redis/repository/CountersRepository.java);
 - Working with `distributed locks`: [LocksRepository.java](src/main/java/ru/on8off/samples/databases/redis/repository/LocksRepository.java)
+- Working with `distributed ratelimeters`: [RateLimitersRepository.java](src/main/java/ru/on8off/samples/databases/redis/repository/RateLimitersRepository.java)
 - Working with `Spring Cache Redis` with customisation ttl per cache: [CacheConfiguration.java](src/main/java/ru/on8off/samples/databases/redis/configuration/CacheConfiguration.java), [CachedService.java](src/main/java/ru/on8off/samples/databases/redis/service/CachedService.java);
 - Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/redis/TestcontainersConfiguration.java))
 

@@ -32,9 +32,13 @@ public class LocksRepository {
         this.redissonClient = redissonClient;
     }
 
-    public boolean doWithLock(String lockId, long waiteMs, Runnable runnable) {
+    public RLock getLock(String lockId) {
         String key = getKeyFor(lockId);
-        RLock lock = redissonClient.getLock(key);
+        return redissonClient.getLock(key);
+    }
+
+    public boolean doWithLock(String lockId, long waiteMs, Runnable runnable) {
+        RLock lock = getLock(lockId);
         try {
             boolean isLocked = lock.tryLock(waiteMs, TimeUnit.MILLISECONDS);
             if (!isLocked) {

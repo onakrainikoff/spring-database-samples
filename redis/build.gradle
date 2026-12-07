@@ -22,6 +22,9 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-json")
     implementation 'org.apache.commons:commons-pool2'
     implementation 'org.redisson:redisson-spring-boot-starter:4.8.0'
+    implementation 'com.bucket4j:bucket4j_jdk17-core:8.23.0'
+    implementation 'com.bucket4j:bucket4j_jdk17-redisson:8.23.0'
+
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
