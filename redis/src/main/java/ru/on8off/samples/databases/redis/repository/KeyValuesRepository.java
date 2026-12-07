@@ -1,10 +1,8 @@
 package ru.on8off.samples.databases.redis.repository;
 
 import lombok.Getter;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.stereotype.Component;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
@@ -14,67 +12,81 @@ import java.util.Objects;
 
 
 /**
- * Keys pattern: {applicationPrefix}:key-values:{entityId}
+ * Keys pattern: {applicationPrefix}:key-values:{repositoryName}:{entityId}
  * Examples:
  *  example-application:key-values:user-session-id123456789
  *  example-application:key-values:settings-prod
  *
  */
-@Component
 @Getter
-public class KeyValuesRepository {
+public class KeyValuesRepository <T> {
     private final String applicationPrefix;
     private static final String repositoryPrefix = "key-values";
+    private final String repositoryName;
     private final String keyPrefix;
     private final StringRedisTemplate redisTemplate;
     private final JsonMapper jsonMapper;
+    private final Class<T> clazz;
+    private final ParameterizedTypeReference<T> typeReference;
 
     public KeyValuesRepository(
-            @Value("${spring.application.name}") String applicationPrefix,
-            StringRedisTemplate redisTemplate
+            String applicationPrefix,
+            String repositoryName,
+            StringRedisTemplate redisTemplate,
+            Class<T> clazz
     ) {
         this.applicationPrefix = applicationPrefix;
+        this.repositoryName = repositoryName;
         this.keyPrefix = "%s:%s:".formatted(applicationPrefix, repositoryPrefix) + "%s";
         this.redisTemplate = redisTemplate;
         this.jsonMapper = JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
+        this.clazz = clazz;
+        this.typeReference = null;
     }
 
 
-    public <T> T get(String entityId, Class<T> clazz){
+    public KeyValuesRepository(
+            String applicationPrefix,
+            String repositoryName,
+            StringRedisTemplate redisTemplate,
+            ParameterizedTypeReference<T> typeReference
+    ) {
+        this.applicationPrefix = applicationPrefix;
+        this.repositoryName = repositoryName;
+        this.keyPrefix = "%s:%s:%s".formatted(applicationPrefix, repositoryPrefix, repositoryName) + "%s";
+        this.redisTemplate = redisTemplate;
+        this.jsonMapper = JsonMapper.builder()
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+                .build();
+        this.clazz = null;
+        this.typeReference = typeReference;
+    }
+
+
+    public T get(String entityId){
         String key = getKeyFor(entityId);
         String value =  redisTemplate.opsForValue().get(key);
         if (value == null) {
             return null;
         }
-        return jsonMapper.readValue(value, clazz);
+        return jsonToObject(value);
     }
 
 
-    public <T> T get(String entityId, ParameterizedTypeReference<T> typeReference) {
-        String key = getKeyFor(entityId);
-        String value =  redisTemplate.opsForValue().get(key);
-        if (value == null) {
-            return null;
-        }
-        JavaType javaType = jsonMapper.getTypeFactory().constructType(typeReference.getType());
-        return jsonMapper.readValue(value, javaType);
-    }
 
-
-    public void put(String entityId, Object entity) {
+    public void put(String entityId, T entity) {
         put(entityId, entity, null);
     }
 
-    public void put(String entityId, Object entity, Integer ttlSec) {
+    public void put(String entityId, T entity, Integer ttlSec) {
         String key = getKeyFor(entityId);
         Duration ttl = getTtl(ttlSec);
-        String value = jsonMapper.writeValueAsString(entity);
         if(ttl == null) {
-            redisTemplate.opsForValue().set(key, value);
+            redisTemplate.opsForValue().set(key, objectToJson(entity));
         } else {
-            redisTemplate.opsForValue().set(key, value, ttl);
+            redisTemplate.opsForValue().set(key, objectToJson(entity), ttl);
         }
     }
 
@@ -100,6 +112,19 @@ public class KeyValuesRepository {
         } else {
             return Duration.ofSeconds(ttlSec);
         }
+    }
+
+    private T jsonToObject(String value) {
+        if (clazz != null) {
+            return jsonMapper.readValue(value, clazz);
+        } else {
+            JavaType javaType = jsonMapper.getTypeFactory().constructType(typeReference.getType());
+            return jsonMapper.readValue(value, javaType);
+        }
+    }
+
+    private String objectToJson(T value) {
+        return jsonMapper.writeValueAsString(value);
     }
 
 }

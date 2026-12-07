@@ -2,9 +2,11 @@ package ru.on8off.samples.databases.redis.repository;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 import ru.on8off.samples.databases.redis.repository.entity.Settings;
 
@@ -18,26 +20,29 @@ import static org.junit.jupiter.api.Assertions.*;
 @Import(TestcontainersConfiguration.class)
 class KeyValuesRepositoryTest {
     @Autowired
-    KeyValuesRepository keyValuesRepository;
+    StringRedisTemplate redisTemplate;
+    @Value("${spring.application.name}") String applicationPrefix;
 
     @Test
     void testCRUD() throws InterruptedException {
+        KeyValuesRepository<Map<String, String>> mapKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-java-type", redisTemplate, new ParameterizedTypeReference<>() {});
         var dataId = "test-key-value-"+ UUID.randomUUID();
         var data = Map.of("p1", "1");
-        var mapType = new ParameterizedTypeReference<Map<String, String>>() {};
-        assertNull(keyValuesRepository.get(dataId, mapType));
+        assertNull(mapKeyValueRepository.get(dataId));
 
-        keyValuesRepository.put(dataId, data);
-        var readData = keyValuesRepository.get(dataId, mapType);
+        mapKeyValueRepository.put(dataId, data);
+        var readData = mapKeyValueRepository.get(dataId);
         assertNotNull(readData);
         assertEquals(data, readData);
 
+        KeyValuesRepository<Settings> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", redisTemplate, Settings.class);
+
         var dataId2 = "test-key-value-"+ UUID.randomUUID();
         var data2 = new Settings(dataId2, Map.of("p1", "1"));
-        assertNull(keyValuesRepository.get(dataId2, Settings.class));
+        assertNull(dtoKeyValueRepository.get(dataId2));
 
-        keyValuesRepository.put(dataId2, data2);
-        var readData2 = keyValuesRepository.get(dataId2, Settings.class);
+        dtoKeyValueRepository.put(dataId2, data2);
+        var readData2 = dtoKeyValueRepository.get(dataId2);
         assertNotNull(readData2);
         assertEquals(data2.getProperties(), readData2.getProperties());
     }
