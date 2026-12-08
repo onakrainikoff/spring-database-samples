@@ -11,6 +11,8 @@ Examples of working with various databases in Spring Boot
 ## Key-Value
 
 - [Redis](redis/README.md)
+- [Aerospike](aerospike/README.md)
+- [Memcached](memcached/README.md)
 
 ## Other
 
@@ -18,9 +20,6 @@ Examples of working with various databases in Spring Boot
 
 ## TODO list:
 
-
-- aerospike
-- memcached
 
 - zookeeper
 

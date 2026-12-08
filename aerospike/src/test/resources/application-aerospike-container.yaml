@@ -1,0 +1,31 @@
+testcontainers:
+  aerospike:
+    image: aerospike:ce-8.2.0.2
+spring:
+  application:
+    name: "example-application"
+  aerospike:
+    hosts: 127.0.0.1:3000
+    client:
+      timeout: 1000
+      max-conns-per-node: 300
+    read:
+      socket-timeout: 100
+      total-timeout: 250
+      max-retries: 1
+    write:
+      socket-timeout: 250
+      total-timeout: 1000
+      send-key: true
+  data:
+    aerospike:
+      namespace: test
+      create-indexes-on-startup: true
+      scans-enabled: false
+  cache:
+    cache-names:
+      - test-cache
+      - test-cache2
+    caches-ttls:
+      test-cache: 10s
+    default-ttl: 10m
