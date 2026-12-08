@@ -1,0 +1,18 @@
+testcontainers:
+  memcached:
+    image: memcached:1.6-alpine
+spring:
+  application:
+    name: "example-application"
+  cache:
+    cache-names:
+      - test-cache
+      - test-cache2
+    caches-ttls:
+      test-cache: 10s
+    default-ttl: 10m
+    key-prefix: "${spring.application.name}:cache:"
+memcached:
+  pool-size: 5
+  connect-timeout: 500ms
+  op-timeout: 250ms
