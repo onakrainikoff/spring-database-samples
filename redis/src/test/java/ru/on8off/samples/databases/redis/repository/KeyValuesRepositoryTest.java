@@ -9,9 +9,10 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 import tools.jackson.core.type.TypeReference;
 
-import javax.swing.*;
+import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,34 +24,78 @@ class KeyValuesRepositoryTest {
     @Value("${spring.application.name}") String applicationPrefix;
 
     @Test
-    void testCRUD() throws InterruptedException {
-        KeyValuesRepository<Map<String, String>> mapKeyValueRepository = new KeyValuesRepository<>(applicationPrefix, "tests-java-type", redisTemplate, new TypeReference<>() {});
-        var dataId = "test-key-value-"+ UUID.randomUUID();
-        var data = Map.of("p1", "1");
-        assertNull(mapKeyValueRepository.get(dataId));
+    void testDtoCRUD() {
+        record DTO(Map<String, Integer> properties){};
+        KeyValuesRepository<DTO> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", redisTemplate, DTO.class);
 
-        mapKeyValueRepository.put(dataId, data);
-        var readData = mapKeyValueRepository.get(dataId);
+        var id = "test-key-value-"+ UUID.randomUUID();
+        var data = new DTO(Map.of("p1", 1));
+
+        assertFalse(dtoKeyValueRepository.isExists(id));
+        assertNull(dtoKeyValueRepository.get(id));
+
+        dtoKeyValueRepository.put(id, data);
+        var readData = dtoKeyValueRepository.get(id);
+        assertNotNull(readData);
+        assertEquals(data.properties(), readData.properties());
+
+        Function<DTO,DTO> updateSupplier = (dto) -> {
+            dto.properties().computeIfPresent("p1", (_,v) -> v + 1);
+            return dto;
+        };
+        var updatedData = dtoKeyValueRepository.update(id, updateSupplier, null, Duration.ofSeconds(1));
+        assertNotNull(updatedData);
+        assertEquals(2, updatedData.properties().get("p1"));
+        readData = dtoKeyValueRepository.get(id);
+        assertNotNull(readData);
+        assertEquals(2, readData.properties().get("p1"));
+        assertEquals(updatedData.properties(), readData.properties());
+
+        dtoKeyValueRepository.put(id, null, 10);
+        assertNull(dtoKeyValueRepository.get(id));
+        assertTrue(dtoKeyValueRepository.isExists(id));
+        assertNotNull(dtoKeyValueRepository.getExpire(id));
+
+        dtoKeyValueRepository.delete(id);
+        assertNull(dtoKeyValueRepository.get(id));
+        assertFalse(dtoKeyValueRepository.isExists(id));
+    }
+
+
+    @Test
+    void testJavaTypeCRUD() {
+        KeyValuesRepository<Map<String, Integer>> mapKeyValueRepository = new KeyValuesRepository<>(applicationPrefix, "tests-java-type", redisTemplate, new TypeReference<>() {});
+        var id = "test-key-value-"+ UUID.randomUUID();
+        var data = Map.of("p1", 1);
+
+        assertFalse(mapKeyValueRepository.isExists(id));
+        assertNull(mapKeyValueRepository.get(id));
+
+        mapKeyValueRepository.put(id, data);
+        var readData = mapKeyValueRepository.get(id);
         assertNotNull(readData);
         assertEquals(data, readData);
 
-        record TestDto(Map<String, String> values){};
-        KeyValuesRepository<TestDto> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", redisTemplate, TestDto.class);
+        Function<Map<String, Integer>,Map<String, Integer>> updateSupplier = (map) -> {
+            map.computeIfPresent("p1", (_,v) -> v + 1);
+            return map;
+        };
+        var updatedData = mapKeyValueRepository.update(id, updateSupplier, null, Duration.ofSeconds(1));
+        assertNotNull(updatedData);
+        assertEquals(2, updatedData.get("p1"));
+        readData = mapKeyValueRepository.get(id);
+        assertNotNull(readData);
+        assertEquals(2, readData.get("p1"));
+        assertEquals(updatedData, readData);
 
-        var dataId2 = "test-key-value-"+ UUID.randomUUID();
-        var data2 = new TestDto(Map.of("p1", "1"));
-        assertNull(dtoKeyValueRepository.get(dataId2));
+        mapKeyValueRepository.put(id, null, 10);
+        assertNull(mapKeyValueRepository.get(id));
+        assertTrue(mapKeyValueRepository.isExists(id));
+        assertNotNull(mapKeyValueRepository.getExpire(id));
 
-        dtoKeyValueRepository.put(dataId2, data2);
-        var readData2 = dtoKeyValueRepository.get(dataId2);
-        assertNotNull(readData2);
-        assertEquals(data2.values(), readData2.values());
-
-
-        KeyValuesRepository<TestDto> nullKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-null", redisTemplate, TestDto.class);
-        var dataId3 = "test-key-value-"+ UUID.randomUUID();
-        dtoKeyValueRepository.put(dataId3, null);
-        assertNull(dtoKeyValueRepository.get(dataId3));
-        assertTrue(dtoKeyValueRepository.isExists(dataId3));
+        mapKeyValueRepository.delete(id);
+        assertNull(mapKeyValueRepository.get(id));
+        assertFalse(mapKeyValueRepository.isExists(id));
     }
+
 }

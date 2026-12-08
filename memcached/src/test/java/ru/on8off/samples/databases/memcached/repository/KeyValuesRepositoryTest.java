@@ -25,34 +25,62 @@ class KeyValuesRepositoryTest {
     MemcachedClient memcachedClient;
 
     @Test
-    void testCRUD() throws InterruptedException {
-        KeyValuesRepository<Map<String, String>> mapKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-java-type", memcachedClient);
-        var dataId = "test-key-value-"+ UUID.randomUUID();
-        var data = Map.of("p1", "1");
-        assertNull(mapKeyValueRepository.get(dataId));
+    void testDtoCRUD() {
+        record DTO(Map<String, Integer> properties) implements Serializable {};
+        KeyValuesRepository<DTO> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", memcachedClient);
 
-        mapKeyValueRepository.put(dataId, data, 10);
-        var readData = mapKeyValueRepository.get(dataId);
+        var id = "test-key-value-"+ UUID.randomUUID();
+        var data = new DTO(Map.of("p1", 1));
+
+        assertNull(dtoKeyValueRepository.getWrappedValue(id));
+        assertNull(dtoKeyValueRepository.get(id));
+
+        dtoKeyValueRepository.put(id, data, 1);
+        var readData = dtoKeyValueRepository.get(id);
+        assertNotNull(readData);
+        assertEquals(data.properties(), readData.properties());
+
+        dtoKeyValueRepository.put(id, new DTO(Map.of("p1", 2)), 0);
+        var updatedData = dtoKeyValueRepository.get(id);
+        assertNotNull(updatedData);
+        assertEquals(2, updatedData.properties().get("p1"));
+
+        dtoKeyValueRepository.put(id, null, 10);
+        assertNull(dtoKeyValueRepository.get(id));
+        assertNotNull(dtoKeyValueRepository.getWrappedValue(id));
+        assertNull(dtoKeyValueRepository.getWrappedValue(id).get());
+
+        dtoKeyValueRepository.delete(id);
+        assertNull(dtoKeyValueRepository.get(id));
+        assertNull(dtoKeyValueRepository.getWrappedValue(id));
+    }
+
+    @Test
+    void testJavaTypeCRUD() {
+        KeyValuesRepository<Map<String, Integer>> mapKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-java-type", memcachedClient);
+        var id = "test-key-value-"+ UUID.randomUUID();
+        var data = Map.of("p1", 1);
+
+        assertNull(mapKeyValueRepository.getWrappedValue(id));
+        assertNull(mapKeyValueRepository.get(id));
+
+        mapKeyValueRepository.put(id, data, 1);
+        var readData = mapKeyValueRepository.get(id);
         assertNotNull(readData);
         assertEquals(data, readData);
 
-        record TestDto(Map<String, String> values)  implements Serializable {}
-        KeyValuesRepository<TestDto> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", memcachedClient);
-        var dataId2 = "test-key-value-"+ UUID.randomUUID();
-        var data2 = new TestDto(Map.of("p1", "1"));
-        assertNull(dtoKeyValueRepository.get(dataId2));
+        mapKeyValueRepository.put(id, Map.of("p1", 2), 0);
+        var updatedData = mapKeyValueRepository.get(id);
+        assertNotNull(updatedData);
+        assertEquals(2, updatedData.get("p1"));
 
-        dtoKeyValueRepository.put(dataId2, data2, 1);
-        var readData2 = dtoKeyValueRepository.get(dataId2);
-        assertNotNull(readData2);
-        assertEquals(data2.values(), readData2.values());
+        mapKeyValueRepository.put(id, null, 10);
+        assertNull(mapKeyValueRepository.get(id));
+        assertNotNull(mapKeyValueRepository.getWrappedValue(id));
+        assertNull(mapKeyValueRepository.getWrappedValue(id).get());
 
-        KeyValuesRepository<TestDto> nullKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-null", memcachedClient);
-        var dataId3 = "test-key-value-"+ UUID.randomUUID();
-        nullKeyValueRepository.put(dataId3, null, 1);
-        assertNull(nullKeyValueRepository.get(dataId3));
-        assertNotNull(nullKeyValueRepository.getWrappedValue(dataId3));
-        assertNull(nullKeyValueRepository.getWrappedValue(dataId3).get());
-
+        mapKeyValueRepository.delete(id);
+        assertNull(mapKeyValueRepository.get(id));
+        assertNull(mapKeyValueRepository.getWrappedValue(id));
     }
 }

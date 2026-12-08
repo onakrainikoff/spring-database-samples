@@ -20,16 +20,26 @@ class CountersRepositoryTest {
     @Test
     void testCRUD() {
         var counterId = "test-counter-"+ UUID.randomUUID();
-        assertEquals(0, repository.get(counterId));
-        assertEquals(1, repository.increment(counterId, null));
-        assertEquals(3, repository.addAndGet(counterId, 2L, null));
-        assertEquals(10, repository.addAndGet(counterId, 7L, 10));
-        assertEquals(10, repository.get(counterId));
 
+        assertFalse(repository.isExists(counterId));
+        assertEquals(0, repository.get(counterId));
+
+        assertEquals(1, repository.increment(counterId, null));
+        assertEquals(0, repository.decrement(counterId, null));
+
+        assertEquals(10, repository.addAndGet(counterId, 10L, null));
+        assertEquals(-10, repository.addAndGet(counterId, -20L, null));
+
+        assertEquals(-10, repository.get(counterId));
+        repository.reset(counterId, null);
+        assertEquals(0, repository.get(counterId));
+
+        assertNull(repository.getExpire(counterId));
+        repository.reset(counterId, 10);
         assertNotNull(repository.getExpire(counterId));
 
         repository.delete(counterId);
         assertEquals(0, repository.get(counterId));
-
+        assertFalse(repository.isExists(counterId));
     }
 }

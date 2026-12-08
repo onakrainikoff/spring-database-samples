@@ -8,7 +8,6 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 import ru.on8off.samples.databases.redis.repository.entity.Settings;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
@@ -26,9 +25,7 @@ class SettingsServiceTest {
     void testCRUD() throws InterruptedException {
         var settingsId = "test-settings-"+ UUID.randomUUID();
 
-        var properties = new HashMap<String, String>();
-        properties.put("p1", "1");
-
+        Map<String, String> properties = Map.of("p1", "1");
         assertNull(settingsService.get(settingsId));
 
         var newSettings =  new Settings(settingsId, properties);
