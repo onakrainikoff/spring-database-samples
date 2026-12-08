@@ -3,6 +3,7 @@ package ru.on8off.samples.databases.redis.repository;
 import lombok.Getter;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,8 +27,8 @@ public class KeyValuesRepository <T> {
     private final String keyPrefix;
     private final StringRedisTemplate redisTemplate;
     private final JsonMapper jsonMapper;
-    private final Class<T> clazz;
-    private final ParameterizedTypeReference<T> typeReference;
+    private final JavaType targetType;
+    private static final String NULL_VALUE = "__NULL__";
 
     public KeyValuesRepository(
             String applicationPrefix,
@@ -42,8 +43,7 @@ public class KeyValuesRepository <T> {
         this.jsonMapper = JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
-        this.clazz = clazz;
-        this.typeReference = null;
+        this.targetType = jsonMapper.getTypeFactory().constructType(clazz);
     }
 
 
@@ -51,7 +51,7 @@ public class KeyValuesRepository <T> {
             String applicationPrefix,
             String repositoryName,
             StringRedisTemplate redisTemplate,
-            ParameterizedTypeReference<T> typeReference
+            TypeReference<T> typeReference
     ) {
         this.applicationPrefix = applicationPrefix;
         this.repositoryName = repositoryName;
@@ -60,8 +60,7 @@ public class KeyValuesRepository <T> {
         this.jsonMapper = JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
-        this.clazz = null;
-        this.typeReference = typeReference;
+        this.targetType = jsonMapper.getTypeFactory().constructType(typeReference);
     }
 
 
@@ -124,15 +123,16 @@ public class KeyValuesRepository <T> {
     }
 
     private T jsonToObject(String value) {
-        if (clazz != null) {
-            return jsonMapper.readValue(value, clazz);
-        } else {
-            JavaType javaType = jsonMapper.getTypeFactory().constructType(typeReference.getType());
-            return jsonMapper.readValue(value, javaType);
+        if (value == null || NULL_VALUE.equals(value)) {
+            return null;
         }
+        return jsonMapper.readValue(value, this.targetType);
     }
 
     private String objectToJson(T value) {
+        if (value == null) {
+            return NULL_VALUE;
+        }
         return jsonMapper.writeValueAsString(value);
     }
 
