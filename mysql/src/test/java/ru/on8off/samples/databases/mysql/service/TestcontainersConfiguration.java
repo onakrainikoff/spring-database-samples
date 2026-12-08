@@ -14,7 +14,7 @@ public class TestcontainersConfiguration {
     @Bean
     @Profile("mysql-container")
     @ServiceConnection
-    public MySQLContainer postgresContainer(@Value("${testcontainers.mysql.image}") String image) {
+    public MySQLContainer mysqlContainer(@Value("${testcontainers.mysql.image}") String image) {
         return new MySQLContainer(DockerImageName.parse(image))
                 .withCommand("--skip-log-bin")
                 .withUrlParam("serverTimezone", "UTC");

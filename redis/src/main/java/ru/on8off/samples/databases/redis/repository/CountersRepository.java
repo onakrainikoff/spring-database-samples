@@ -39,14 +39,23 @@ public class CountersRepository {
         return Optional.ofNullable(rawValue).map(Long::parseLong).orElse(0L);
     }
 
+    /**
+     * @param ttlSec: null or < 1 = infinity
+     */
     public Long increment(String id, Integer ttlSec) {
         return addAndGet(id, 1L, ttlSec);
     }
 
+    /**
+     * @param ttlSec: null or < 1 = infinity
+     */
     public long decrement(String id, Integer ttlSec) {
         return addAndGet(id, -1L, ttlSec);
     }
 
+    /**
+     * @param ttlSec: null or < 1 = infinity
+     */
     public Long addAndGet(String id, long delta, Integer ttlSec) {
         String key = getKeyFor(id);
         Duration ttl = getTtl(ttlSec);
@@ -59,6 +68,9 @@ public class CountersRepository {
         return count;
     }
 
+    /**
+     * @param ttlSec: null or < 1 = infinity
+     */
     public void set(String id, long value, Integer ttlSec) {
         String key = getKeyFor(id);
         Duration ttl = getTtl(ttlSec);
@@ -69,6 +81,9 @@ public class CountersRepository {
         }
     }
 
+    /**
+     * @param ttlSec: null or < 1 = infinity
+     */
     public void reset(String id, Integer ttlSec){
         set(id, 0L, ttlSec);
     }
@@ -84,7 +99,7 @@ public class CountersRepository {
         return expireAt == null || expireAt < 1 ? null : Duration.ofSeconds(expireAt);
     }
 
-    public boolean isExist(String id) {
+    public boolean isExists(String id) {
         String key = getKeyFor(id);
         return redisTemplate.hasKey(key);
     }

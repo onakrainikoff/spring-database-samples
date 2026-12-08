@@ -14,7 +14,7 @@ public class TestcontainersConfiguration {
     @Bean
     @Profile("redis-container")
     @ServiceConnection
-    public RedisContainer postgresContainer(@Value("${testcontainers.redis.image}") String image) {
+    public RedisContainer redisContainer(@Value("${testcontainers.redis.image}") String image) {
         return new RedisContainer (DockerImageName.parse(image));
     }
 }

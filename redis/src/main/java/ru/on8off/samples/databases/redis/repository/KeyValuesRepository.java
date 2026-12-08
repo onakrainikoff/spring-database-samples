@@ -80,6 +80,10 @@ public class KeyValuesRepository <T> {
         put(id, entity, null);
     }
 
+    /**
+     * @param entity: may be null
+     * @param ttlSec: null or < 1 = infinity
+     */
     public void put(String id, T entity, Integer ttlSec) {
         String key = getKeyFor(id);
         Duration ttl = getTtl(ttlSec);
@@ -101,7 +105,7 @@ public class KeyValuesRepository <T> {
         return expireAt == null || expireAt < 1 ? null : Duration.ofSeconds(expireAt);
     }
 
-    public boolean isExist(String id) {
+    public boolean isExists(String id) {
         String key = getKeyFor(id);
         return redisTemplate.hasKey(key);
     }

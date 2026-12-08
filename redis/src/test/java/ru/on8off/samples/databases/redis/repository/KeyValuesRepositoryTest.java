@@ -11,6 +11,7 @@ import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 import ru.on8off.samples.databases.redis.repository.entity.Settings;
 
 import javax.swing.*;
+import java.io.Serializable;
 import java.util.Map;
 import java.util.UUID;
 
@@ -35,15 +36,16 @@ class KeyValuesRepositoryTest {
         assertNotNull(readData);
         assertEquals(data, readData);
 
-        KeyValuesRepository<Settings> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", redisTemplate, Settings.class);
+        record TestDto(Map<String, String> values){};
+        KeyValuesRepository<TestDto> dtoKeyValueRepository = new KeyValuesRepository<> (applicationPrefix, "tests-dto", redisTemplate, TestDto.class);
 
         var dataId2 = "test-key-value-"+ UUID.randomUUID();
-        var data2 = new Settings(dataId2, Map.of("p1", "1"));
+        var data2 = new TestDto(Map.of("p1", "1"));
         assertNull(dtoKeyValueRepository.get(dataId2));
 
         dtoKeyValueRepository.put(dataId2, data2);
         var readData2 = dtoKeyValueRepository.get(dataId2);
         assertNotNull(readData2);
-        assertEquals(data2.getProperties(), readData2.getProperties());
+        assertEquals(data2.values(), readData2.values());
     }
 }

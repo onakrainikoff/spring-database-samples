@@ -1,6 +1,7 @@
 package ru.on8off.samples.databases.redis.configuration;
 
 import org.springframework.boot.cache.autoconfigure.RedisCacheManagerBuilderCustomizer;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,6 +12,7 @@ import java.util.Map;
 
 @Configuration
 @EnableCaching
+@EnableConfigurationProperties({CustomCacheProperties.class})
 public class CacheConfiguration {
 
     @Bean
@@ -20,7 +22,7 @@ public class CacheConfiguration {
         return builder -> {
             RedisCacheConfiguration defaultConfig = builder.cacheDefaults();
             Map<String, RedisCacheConfiguration> customCacheConfigs = new HashMap<>();
-            customCacheProperties.getCachesTtls().forEach((cacheName, ttl) ->
+            customCacheProperties.cachesTtls().forEach((cacheName, ttl) ->
                     customCacheConfigs.put(cacheName, defaultConfig.entryTtl(ttl))
             );
             builder.withInitialCacheConfigurations(customCacheConfigs);
