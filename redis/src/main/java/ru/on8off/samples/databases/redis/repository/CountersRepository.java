@@ -104,9 +104,9 @@ public class CountersRepository {
         return redisTemplate.hasKey(key);
     }
 
-    private String getKeyFor(String counterId) {
-        Objects.requireNonNull(counterId, "Param 'counterId' must not be null");
-        return keyPrefix.formatted(counterId);
+    private String getKeyFor(String id) {
+        Objects.requireNonNull(id, "Param 'id' must not be null");
+        return keyPrefix.formatted(id);
     }
 
     private Duration getTtl(Integer ttlSec) {
