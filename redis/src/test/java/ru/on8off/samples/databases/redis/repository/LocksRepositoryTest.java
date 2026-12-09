@@ -7,10 +7,12 @@ import org.springframework.context.annotation.Import;
 import ru.on8off.samples.databases.redis.TestcontainersConfiguration;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Supplier;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,7 +25,7 @@ class LocksRepositoryTest {
     LocksRepository locksRepository;
 
     @Test
-    void doWithLock() {
+    void executeWithLockRunnable() {
         var lockId = "test-lock-"+ UUID.randomUUID();
         var counter = new AtomicLong();
         Runnable work =  () -> {
@@ -38,7 +40,7 @@ class LocksRepositoryTest {
         List<Boolean> results;
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             var futures = IntStream.range(0, 2).mapToObj(i ->
-                    CompletableFuture.supplyAsync(() -> locksRepository.doWithLock(lockId, 100, work), executor)
+                    CompletableFuture.supplyAsync(() -> locksRepository.executeWithLock(lockId, 100, work), executor)
             ).toList();
             results = futures.stream()
                     .map(CompletableFuture::join)
@@ -48,6 +50,36 @@ class LocksRepositoryTest {
         assertEquals(1, counter.get());
         assertTrue(results.contains(Boolean.TRUE));
         assertTrue(results.contains(Boolean.FALSE));
+    }
 
+
+    @Test
+    void executeWithLockSupplier() {
+        var lockId = "test-lock-"+ UUID.randomUUID();
+        var counter = new AtomicLong();
+        Supplier<Long> supplier =  () -> {
+            try {
+                var i = counter.incrementAndGet();
+                Thread.sleep(1000);
+                return i ;
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        };
+
+        List<Long> results;
+        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            var futures = IntStream.range(0, 2).mapToObj(i ->
+                    CompletableFuture.supplyAsync(() -> locksRepository.executeWithLock(lockId, 100, supplier), executor)
+            ).toList();
+            results = futures.stream()
+                    .map(CompletableFuture::join)
+                    .filter(Optional::isPresent)
+                    .map(Optional::get)
+                    .toList();
+        }
+
+        assertEquals(1, counter.get());
+        assertTrue(results.contains(1L));
     }
 }

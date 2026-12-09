@@ -1,13 +1,17 @@
 package ru.on8off.samples.databases.redis.repository;
 
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.Lock;
+import java.util.function.Supplier;
 
 /**
  * Keys pattern: {applicationPrefix}:locks:{id}
@@ -17,6 +21,7 @@ import java.util.concurrent.TimeUnit;
  */
 @Repository
 @Getter
+@Slf4j
 public class LocksRepository {
     private final String applicationPrefix;
     private static final String repositoryPrefix = "locks";
@@ -37,24 +42,38 @@ public class LocksRepository {
         return redissonClient.getLock(key);
     }
 
-    public boolean doWithLock(String id, long waiteMs, Runnable runnable) {
+    public <T> Optional<T> executeWithLock(String id, long waitMs, Supplier<T> supplier) {
         RLock lock = getLock(id);
         try {
-            boolean isLocked = lock.tryLock(waiteMs, TimeUnit.MILLISECONDS);
+            boolean isLocked = lock.tryLock(waitMs, TimeUnit.MILLISECONDS);
             if (!isLocked) {
-                return false;
+                return Optional.empty();
             }
             try {
-                runnable.run();
-                return true;
+                return Optional.ofNullable(supplier.get());
             } finally {
-                if (lock.isHeldByCurrentThread()) {
-                    lock.unlock();
-                }
+                safeUnlock(lock, id);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException("The thread is interrupted while waiting for a lock for id=" + id, e);
+            throw new IllegalStateException("Thread interrupted while waiting for lock id=" + id, e);
+        }
+    }
+
+    public boolean executeWithLock(String id, long waitMs, Runnable runnable) {
+        return executeWithLock(id, waitMs, () -> {
+            runnable.run();
+            return Boolean.TRUE;
+        }).isPresent();
+    }
+
+    private void safeUnlock(RLock lock, String id) {
+        try {
+            if (lock.isHeldByCurrentThread()) {
+                lock.unlock();
+            }
+        } catch (Exception e) {
+            log.warn("Failed to release Redis lock for id={}. It will be released automatically on session expiration.", id, e);
         }
     }
 
