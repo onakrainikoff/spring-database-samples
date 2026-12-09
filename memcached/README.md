@@ -18,7 +18,7 @@ This project demonstrates examples of working with Memcached in Spring Boot.
 
 ```bash 
 docker run -d \
-  --name local-1.6-memcached \
+  --name memcached-1.6-local \
   -p 11211:11211 \
   memcached:1.6-alpine \
   memcached
