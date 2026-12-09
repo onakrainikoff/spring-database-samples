@@ -10,13 +10,15 @@ import org.testcontainers.utility.DockerImageName;
 
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
+
     @Profile("memcached-container")
-    @Bean(initMethod = "start", destroyMethod = "stop")
+    @Bean
     public GenericContainer<?> memcachedContainer(@Value("${testcontainers.memcached.image}") String image) {
         return new GenericContainer<>(DockerImageName.parse("memcached:1.6-alpine"))
                 .withExposedPorts(11211);
     }
 
+    @Profile("memcached-container")
     @Bean
     public DynamicPropertyRegistrar memcachedPropertiesRegistrar(GenericContainer<?> memcachedContainer) {
         return registry -> registry.add("memcached.servers",

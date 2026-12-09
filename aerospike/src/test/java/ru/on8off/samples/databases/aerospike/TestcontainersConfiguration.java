@@ -15,7 +15,7 @@ import java.time.Duration;
 public class TestcontainersConfiguration {
 
     @Profile("aerospike-container")
-    @Bean(initMethod = "start", destroyMethod = "stop")
+    @Bean
     public GenericContainer<?> aerospikeContainer(@Value("${testcontainers.aerospike.image}") String image) {
         String minimalConfig = """
             service {
@@ -57,11 +57,10 @@ public class TestcontainersConfiguration {
                 );
     }
 
+    @Profile("aerospike-container")
     @Bean
     public DynamicPropertyRegistrar aerospikePropertiesRegistrar(GenericContainer<?> aerospikeContainer) {
         return registry -> {
-            String host = aerospikeContainer.getHost();
-            Integer mappedPort = aerospikeContainer.getMappedPort(3000);
             registry.add("spring.aerospike.hosts", () -> aerospikeContainer.getHost() + ":" + aerospikeContainer.getFirstMappedPort());
         };
     }
