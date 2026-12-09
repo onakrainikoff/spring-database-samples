@@ -8,7 +8,7 @@ import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
 import org.redisson.command.CommandAsyncExecutor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 import java.util.List;
@@ -21,7 +21,7 @@ import java.util.concurrent.TimeUnit;
  *  example-application:rate-Limiters:api-rps-id123456789
  *
  */
-@Component
+@Repository
 public class RateLimitersRepository {
     private  final ProxyManager<String> proxyManager;
     private static final String repositoryPrefix = "rate-limiters";

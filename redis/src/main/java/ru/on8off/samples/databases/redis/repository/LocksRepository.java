@@ -4,7 +4,7 @@ import lombok.Getter;
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
  *  example-application:locks:user-creation-id123456789
  *
  */
-@Component
+@Repository
 @Getter
 public class LocksRepository {
     private final String applicationPrefix;

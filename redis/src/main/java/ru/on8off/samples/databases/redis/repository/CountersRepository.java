@@ -3,7 +3,7 @@ package ru.on8off.samples.databases.redis.repository;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 import java.util.Objects;
@@ -16,7 +16,7 @@ import java.util.Optional;
  *  example-application:counters:user-session-id123456789
  *
  */
-@Component
+@Repository
 @Getter
 public class CountersRepository {
     private final String applicationPrefix;

@@ -6,7 +6,7 @@ import com.aerospike.client.policy.Policy;
 import com.aerospike.client.policy.WritePolicy;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 import java.util.Objects;
@@ -16,7 +16,7 @@ import java.util.Objects;
  * Examples:
  *  example-application__counters
  */
-@Component
+@Repository
 @Getter
 public class CountersRepository {
     private final String namespace;
