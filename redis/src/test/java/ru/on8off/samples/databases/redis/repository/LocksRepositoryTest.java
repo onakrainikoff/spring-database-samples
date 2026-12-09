@@ -25,7 +25,7 @@ class LocksRepositoryTest {
     LocksRepository locksRepository;
 
     @Test
-    void executeWithLockRunnable() {
+    void runWithLockRunnable() {
         var lockId = "test-lock-"+ UUID.randomUUID();
         var counter = new AtomicLong();
         Runnable work =  () -> {
@@ -40,7 +40,7 @@ class LocksRepositoryTest {
         List<Boolean> results;
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             var futures = IntStream.range(0, 2).mapToObj(i ->
-                    CompletableFuture.supplyAsync(() -> locksRepository.executeWithLock(lockId, 100, work), executor)
+                    CompletableFuture.supplyAsync(() -> locksRepository.runWithLock(lockId, 100, work), executor)
             ).toList();
             results = futures.stream()
                     .map(CompletableFuture::join)
@@ -54,7 +54,7 @@ class LocksRepositoryTest {
 
 
     @Test
-    void executeWithLockSupplier() {
+    void runWithLockSupplier() {
         var lockId = "test-lock-"+ UUID.randomUUID();
         var counter = new AtomicLong();
         Supplier<Long> supplier =  () -> {
@@ -70,7 +70,7 @@ class LocksRepositoryTest {
         List<Long> results;
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             var futures = IntStream.range(0, 2).mapToObj(i ->
-                    CompletableFuture.supplyAsync(() -> locksRepository.executeWithLock(lockId, 100, supplier), executor)
+                    CompletableFuture.supplyAsync(() -> locksRepository.supplyWithLock(lockId, 100, supplier), executor)
             ).toList();
             results = futures.stream()
                     .map(CompletableFuture::join)

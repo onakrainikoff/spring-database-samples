@@ -42,7 +42,7 @@ public class LocksRepository {
         return redissonClient.getLock(key);
     }
 
-    public <T> Optional<T> executeWithLock(String id, long waitMs, Supplier<T> supplier) {
+    public <T> Optional<T> supplyWithLock(String id, long waitMs, Supplier<T> supplier) {
         RLock lock = getLock(id);
         try {
             boolean isLocked = lock.tryLock(waitMs, TimeUnit.MILLISECONDS);
@@ -60,8 +60,8 @@ public class LocksRepository {
         }
     }
 
-    public boolean executeWithLock(String id, long waitMs, Runnable runnable) {
-        return executeWithLock(id, waitMs, () -> {
+    public boolean runWithLock(String id, long waitMs, Runnable runnable) {
+        return supplyWithLock(id, waitMs, () -> {
             runnable.run();
             return Boolean.TRUE;
         }).isPresent();
