@@ -14,6 +14,10 @@ Examples of working with various databases in Spring Boot
 - [Aerospike](aerospike/README.md)
 - [Memcached](memcached/README.md)
 
+## Coordination
+
+- [ZooKeeper](zookeeper/README.md)
+
 ## Other
 
 - [Two DataSources](two-datasources/README.md)
@@ -21,7 +25,6 @@ Examples of working with various databases in Spring Boot
 ## TODO list:
 
 
-- zookeeper
 
 - cassandra
 - clickhouse

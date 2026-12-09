@@ -1,0 +1,4 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+spring:
+  profiles:
+    default: zookeeper-container

@@ -1,0 +1,18 @@
+testcontainers:
+  zookeeper:
+    image: zookeeper:3.9
+spring:
+  application:
+    name: "example-application"
+    node-id: "test-node1"
+    leader-election:
+        role: "${spring.application.name}-leader"
+        path: "/leader-election"
+zookeeper:
+  namespace: "${spring.application.name}"
+
+  session-timeout-ms: 30000
+  connection-timeout-ms: 10000
+  retry:
+    base-sleep-ms: 1000
+    max-retries: 3
