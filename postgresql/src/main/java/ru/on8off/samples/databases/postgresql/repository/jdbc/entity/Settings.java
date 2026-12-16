@@ -6,55 +6,43 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.time.Instant;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 
 @Getter @Setter
-public class Counter {
+public class Settings {
     private Long id;
-    private Instant createdAt;
+    private Instant createdAt ;
     private Instant updatedAt;
-    private String name;
-    private Long value = 0L;
+    private Map<String, String> properties = new HashMap<>();
 
-    private Counter() {
+    public Settings() {}
 
+
+    public Settings(Map<String, String> properties) {
+        this.properties = properties;
     }
-
-    public Counter(String name) {
-        this.name = name;
-    }
-
-    public Counter(String name, Long value) {
-        this.name = name;
-        this.value = value;
-    }
-
-    public Counter(Long id, String name, Long value) {
-        this.id = id;
-        this.name = name;
-        this.value = value;
-    }
-
-    public static final RowMapper<Counter> ROW_MAPPER = (rs, rowNum) -> {
-        Counter counter = new Counter();
-        counter.setId(rs.getLong("id"));
+    @SuppressWarnings("unchecked")
+    public static final RowMapper<Settings> ROW_MAPPER = (rs, rowNum) -> {
+        Settings settings = new Settings();
+        settings.setId(rs.getLong("id"));
 
         OffsetDateTime createdAt = rs.getObject("created_at", OffsetDateTime.class);
         if (createdAt != null) {
-            counter.setCreatedAt(createdAt.toInstant());
+            settings.setCreatedAt(createdAt.toInstant());
         }
 
         OffsetDateTime updatedAt = rs.getObject("updated_at", OffsetDateTime.class);
         if (updatedAt != null) {
-            counter.setUpdatedAt(updatedAt.toInstant());
+            settings.setUpdatedAt(updatedAt.toInstant());
         }
-
-        counter.setName(rs.getString("name"));
-        counter.setValue(rs.getLong("value"));
-        return counter;
+        Object propertiesObject = rs.getObject("properties");
+        if (propertiesObject != null) {
+            settings.setProperties((Map<String, String>) propertiesObject);
+        }
+        return settings;
     };
 
     @Override
@@ -69,8 +57,8 @@ public class Counter {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Counter counter = (Counter) o;
-        return Objects.equals(id, counter.id);
+        Settings settings = (Settings) o;
+        return Objects.equals(id, settings.id);
     }
 
     @Override
