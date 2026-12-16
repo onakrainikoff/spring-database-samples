@@ -68,7 +68,7 @@ class ElementGroupServiceTest {
         assertEquals(updatingGroup.getName(), updatedGroup.getName());
         assertEquals(updatingGroup.getType(), updatedGroup.getType());
         // updating conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementGroupService.update(updatingGroup));
+        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
         // delete
         elementGroupService.delete(id);
         assertNull(elementGroupService.getById(id));

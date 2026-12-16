@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.OptimisticLockingFailureException;
 import ru.on8off.samples.databases.aerospike.TestcontainersConfiguration;
 import ru.on8off.samples.databases.aerospike.repository.entity.Settings;
 
@@ -49,6 +50,8 @@ class SettingsServiceTest {
         assertEquals(readSettings.getCreatedAt().toEpochMilli(), updatedSettings.getCreatedAt().toEpochMilli());
         assertTrue(readSettings.getUpdatedAt().toEpochMilli() < updatedSettings.getUpdatedAt().toEpochMilli());
         assertNotEquals(readSettings.getProperties(), updatedSettings.getProperties());
+        // updating conflict
+        assertThrowsExactly(OptimisticLockingFailureException.class, ()->  settingsService.save(readSettings));
         // ttl
         updatedSettings.setTtl(10L);
         settingsService.save(updatedSettings);
