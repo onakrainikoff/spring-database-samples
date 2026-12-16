@@ -57,7 +57,6 @@ class CounterServiceTest {
         // delete
         assertTrue(counterService.delete(id));
         assertNull(counterService.getById(id));
-
     }
 
     @Test
