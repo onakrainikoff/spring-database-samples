@@ -21,37 +21,41 @@ class SettingsServiceTest {
     @Test
     void testCRUD() throws InterruptedException {
         var settingsId = "test-settings-"+ UUID.randomUUID();
-
         Map<String, String> properties = Map.of("p1", "1");
-        assertNull(settingsService.get(settingsId));
-
-        var newSettings =  new Settings(settingsId, properties);
-        Thread.sleep(100);
-        settingsService.save(newSettings);
-
+        // create
+        var newSettings = settingsService.save(new Settings(settingsId, properties));
+        assertNotNull(newSettings);
+        assertNotNull(newSettings.getId());
+        assertNotNull(newSettings.getCreatedAt());
+        assertNotNull(newSettings.getUpdatedAt());
+        assertEquals(1, newSettings.getVersion());
+        assertEquals(properties, newSettings.getProperties());
+        // read
         var readSettings = settingsService.get(settingsId);
         assertNotNull(readSettings);
-        assertEquals(settingsId, readSettings.getId());
+        assertEquals(newSettings.getId(), readSettings.getId());
         assertEquals(newSettings.getCreatedAt().toEpochMilli(), readSettings.getCreatedAt().toEpochMilli());
-        assertTrue(readSettings.getUpdatedAt().isAfter(newSettings.getCreatedAt()));
-        assertEquals(properties, readSettings.getProperties());
-
-        var updatedSettings = settingsService.get(settingsId);
-        updatedSettings.setProperties(Map.of("p1", "2"));
-        settingsService.save(updatedSettings);
-        updatedSettings = settingsService.get(settingsId);
+        assertEquals(newSettings.getUpdatedAt().toEpochMilli(),  readSettings.getUpdatedAt().toEpochMilli());
+        assertEquals(newSettings.getProperties(), readSettings.getProperties());
+        // update
+        var updatingSettings = new Settings(settingsId, Map.of("p1", "2"));
+        updatingSettings.setCreatedAt(readSettings.getCreatedAt());
+        updatingSettings.setUpdatedAt(readSettings.getUpdatedAt());
+        updatingSettings.setVersion(readSettings.getVersion());
+        Thread.sleep(100);
+        var updatedSettings = settingsService.save(updatingSettings);
         assertNotNull(updatedSettings);
         assertEquals(readSettings.getId(), updatedSettings.getId());
         assertEquals(readSettings.getCreatedAt().toEpochMilli(), updatedSettings.getCreatedAt().toEpochMilli());
-        assertTrue(updatedSettings.getUpdatedAt().isAfter(readSettings.getCreatedAt()));
+        assertTrue(readSettings.getUpdatedAt().toEpochMilli() < updatedSettings.getUpdatedAt().toEpochMilli());
         assertNotEquals(readSettings.getProperties(), updatedSettings.getProperties());
-
+        // ttl
         updatedSettings.setTtl(10L);
         settingsService.save(updatedSettings);
         Thread.sleep(1500);
         updatedSettings = settingsService.get(settingsId);
         assertTrue(updatedSettings.getTtl() > 0 && updatedSettings.getTtl() < 10);
-
+        // delete
         settingsService.delete(settingsId);
         assertNull(settingsService.get(settingsId));
     }
