@@ -10,9 +10,13 @@ This project demonstrates examples of working with Memcached in Spring Boot.
 - **Memcached 1.6**
 
 ## Features demonstrated
-- Working with `key-value`: [KeyValuesRepository.java](src/main/java/ru/on8off/samples/databases/memcached/repository/KeyValuesRepository.java)
-- Working with `Spring Cache` with custom adapter for memcached: [MemcachedSpringCache.java](src/main/java/ru/on8off/samples/databases/memcached/cache/MemcachedSpringCache.java), [CacheConfiguration.java](src/main/java/ru/on8off/samples/databases/memcached/configuration/CacheConfiguration.java)
-- Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/memcached/TestcontainersConfiguration.java))
+- Working with `key-value`:
+  - [KeyValuesRepository.java](src/main/java/ru/on8off/samples/databases/memcached/repository/KeyValuesRepository.java)
+- Working with `Spring Cache` with custom adapter for memcached:
+  - [MemcachedSpringCache.java](src/main/java/ru/on8off/samples/databases/memcached/cache/MemcachedSpringCache.java)
+  - [CacheConfiguration.java](src/main/java/ru/on8off/samples/databases/memcached/configuration/CacheConfiguration.java)
+- Using `Testcontainers` for testing:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/memcached/TestcontainersConfiguration.java)
 
 ## Run Memcached 1.6 in Docker
 

@@ -2,8 +2,8 @@ package ru.on8off.samples.databases.cassandra.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.on8off.samples.databases.cassandra.repository.cql.SettingsRepository;
-import ru.on8off.samples.databases.cassandra.repository.cql.entity.Settings;
+import ru.on8off.samples.databases.cassandra.repository.SettingsRepository;
+import ru.on8off.samples.databases.cassandra.repository.entity.Settings;
 
 import java.util.UUID;
 

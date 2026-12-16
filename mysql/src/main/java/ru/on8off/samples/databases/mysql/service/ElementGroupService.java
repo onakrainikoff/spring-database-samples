@@ -9,10 +9,10 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.on8off.samples.databases.mysql.repository.jpa.ElementGroupRepository;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary;
+import ru.on8off.samples.databases.mysql.repository.ElementGroupRepository;
+import ru.on8off.samples.databases.mysql.repository.entity.ElementGroup;
+import ru.on8off.samples.databases.mysql.repository.entity.ElementGroupType;
+import ru.on8off.samples.databases.mysql.repository.projection.ElementGroupSummary;
 
 import java.util.List;
 import java.util.Objects;

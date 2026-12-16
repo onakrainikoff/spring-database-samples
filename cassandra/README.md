@@ -11,14 +11,36 @@ This project demonstrates examples of working with Cassandra in Spring Boot usin
 
 ## Features demonstrated
 
-- Working with `Spring Data` (package `ru.on8off.samples.databases.cassandra.repository.jpa`); 
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by `Spring Data` ([ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/jpa/entity/ElementGroup.java));
-- Optimistic locking (`@Version`) managed by`Spring Data` ([ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/jpa/entity/ElementGroup.java));
-- Working with Cassandra-specific data types: `map` and `set` ([Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/jpa/entity/Element.java));
-- Working with `Pagination` ([ElementService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementService.java));
-- Working with `CQL` (package `ru.on8off.samples.databases.cassandra.repository.cql`);
-- Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/cassandra/service/TestcontainersConfiguration.java)) 
-- Using `Flyway` migrations (directory `src/main/resources/db/migration`)
+- Working with `CassandraRepositories`:
+  - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/ElementGroupRepository.java)
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementGroupService.java)
+  - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
+  - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/ElementRepository.java)
+  - [ElementService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementService.java)
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by `Spring Data Cassandra`:
+  - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
+  - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
+- Optimistic locking with `@Version` managed by `Spring Data Cassandra`:
+  - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
+  - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
+- Working with Cassandra-specific data types: `map` and `set`:
+  - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
+- Working with `Pagination`:
+  - [PagedRequest.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/PagedRequest.java)
+  - [PagedResult.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/PagedResult.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/ElementGroupRepository.java)
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementGroupService.java)
+  - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/ElementRepository.java)
+  - [ElementService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementService.java)
+- Working with `CQL`:
+  - [Settings.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Settings.java)
+  - [SettingsRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/SettingsRepository.java)
+  - [SettingsService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/SettingsService.java)
+- Using `Testcontainers` for testing:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/cassandra/service/TestcontainersConfiguration.java) 
+- Using `Flyway` migrations:
+  - `src/main/resources/db/migration`
 
 ## Run Cassandra 5 one-node in Docker
 

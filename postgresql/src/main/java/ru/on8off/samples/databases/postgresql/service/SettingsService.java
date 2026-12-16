@@ -3,8 +3,8 @@ package ru.on8off.samples.databases.postgresql.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.on8off.samples.databases.postgresql.repository.jdbc.SettingsRepository;
-import ru.on8off.samples.databases.postgresql.repository.jdbc.entity.Settings;
+import ru.on8off.samples.databases.postgresql.repository.SettingsRepository;
+import ru.on8off.samples.databases.postgresql.repository.entity.Settings;
 
 import java.util.function.Function;
 

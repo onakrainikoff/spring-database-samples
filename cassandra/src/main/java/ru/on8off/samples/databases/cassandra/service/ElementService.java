@@ -5,10 +5,10 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.cassandra.core.mapping.MapId;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
-import ru.on8off.samples.databases.cassandra.repository.jpa.ElementRepository;
-import ru.on8off.samples.databases.cassandra.repository.jpa.entity.Element;
-import ru.on8off.samples.databases.cassandra.repository.jpa.entity.PagedRequest;
-import ru.on8off.samples.databases.cassandra.repository.jpa.entity.PagedResult;
+import ru.on8off.samples.databases.cassandra.repository.ElementRepository;
+import ru.on8off.samples.databases.cassandra.repository.entity.Element;
+import ru.on8off.samples.databases.cassandra.repository.entity.PagedRequest;
+import ru.on8off.samples.databases.cassandra.repository.entity.PagedResult;
 
 import java.time.Instant;
 import java.util.NoSuchElementException;

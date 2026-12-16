@@ -12,13 +12,26 @@ This project demonstrates examples of working with any SQL databases in Spring B
 
 ## Features demonstrated
 
-- Working with `Spring Data JPA` and `Hibernate` (package `ru.on8off.samples.databases.anysql.repository`); 
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Hibernate` ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java));
-- Optimistic locking (`@Version`) managed by`Hibernate` ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java));
-- Independent work with `JSON` and `JSON_ARRAY` types ([Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java));
-- Working with `Projections` ([ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/anysql/repository/projection/ElementGroupSummary.java))
-- Working with `RSQL` Specification builder ([ElementGroupService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementGroupService.java))
-- Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/anysql/service/TestcontainersConfiguration.java))
+- Working with `JpaRepositories` and `Hibernate`:
+  - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/ElementGroup.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/anysql/repository/ElementGroupRepository.java)
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementGroupService.java)
+  - [Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java)
+  - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/anysql/repository/ElementRepository.java)
+  - [ElementService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementService.java)
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Hibernate`:
+  - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java);
+- Optimistic locking with `@Version` managed by`Hibernate`:
+  - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java)
+- Independent work with `JSON` and `JSON_ARRAY` types:
+  - [Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java);
+- Working with `Projections`: 
+  - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/anysql/repository/projection/ElementGroupSummary.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/anysql/repository/ElementGroupRepository.java)
+- Working with `RSQL` Specification builder:
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementGroupService.java)
+- Using `Testcontainers` for testing:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/anysql/service/TestcontainersConfiguration.java)
 
 ## Run tests
 For running tests with different DBs set active spring profile in [application.yaml](src/test/resources/application.yaml) 

@@ -13,16 +13,36 @@ This project demonstrates examples of working with MySQL in Spring Boot using sp
 
 ## Features demonstrated
 
-- Working with `Spring Data JPA` (package `ru.on8off.samples.databases.mysql.repository.jpa`); 
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing at database level ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/BaseEntity.java));
-- Optimistic locking (`@Version`) managed at the database level ([BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/BaseEntity.java));
-- Working with MySQL-specific data types: `json`, `json as array` ([Element.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/entity/Element.java));
-- Working with `Projections` ([ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jpa/projection/ElementGroupSummary.java))
-- Working with `RSQL` Specification builder ([ElementGroupService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementGroupService.java))
-- Working with `Spring JdbcClient` (package `ru.on8off.samples.databases.mysql.repository.jdbc`);
-- Pessimistic locking using `SELECT FOR UPDATE` ([CounterRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/jdbc/CounterRepository.java));
-- Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/mysql/service/TestcontainersConfiguration.java)) 
-- Using `Flyway` migrations (directory `src/main/resources/db/migration`)
+- Working with `JpaRepositories`:
+  - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/ElementGroup.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/ElementGroupRepository.java)
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementGroupService.java)
+  - [Element.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/Element.java)
+  - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/ElementRepository.java)
+  - [ElementService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementService.java)
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing at database level: 
+  - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/BaseEntity.java)
+- Optimistic locking with `@Version` managed at the database level: 
+  - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/BaseEntity.java)
+- Working with MySQL-specific data types: `json`, `json as array`:
+  - [Element.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/Element.java)
+- Working with `Projections`:
+  - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/mysql/repository/projection/ElementGroupSummary.java)
+  - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/ElementGroupRepository.java)
+- Working with `RSQL` Specification builder:
+  - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementGroupService.java)
+  - [ElementService.java](src/main/java/ru/on8off/samples/databases/mysql/service/ElementService.java)
+- Working with `Spring JdbcClient`:
+  - [Settings.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/Settings.java)
+  - [SettingsRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/SettingsRepository.java)
+  - [SettingsService.java](src/main/java/ru/on8off/samples/databases/mysql/service/SettingsService.java)
+- Pessimistic locking using `SELECT FOR UPDATE`:
+  - [SettingsRepository.java](src/main/java/ru/on8off/samples/databases/mysql/repository/SettingsRepository.java)
+  - [SettingsService.java](src/main/java/ru/on8off/samples/databases/mysql/service/SettingsService.java)
+- Using `Testcontainers` for testing:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/mysql/service/TestcontainersConfiguration.java) 
+- Using `Flyway` migrations:
+  - `src/main/resources/db/migration`
 
 ## Run MySQL 9.7 in Docker
 

@@ -8,11 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
-import ru.on8off.samples.databases.mysql.repository.jpa.ElementRepository;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.Element;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroupType;
-import ru.on8off.samples.databases.mysql.repository.jpa.projection.ElementGroupSummary;
+import ru.on8off.samples.databases.mysql.repository.ElementRepository;
+import ru.on8off.samples.databases.mysql.repository.entity.Element;
+import ru.on8off.samples.databases.mysql.repository.entity.ElementGroup;
+import ru.on8off.samples.databases.mysql.repository.entity.ElementGroupType;
+import ru.on8off.samples.databases.mysql.repository.projection.ElementGroupSummary;
 
 import java.util.UUID;
 

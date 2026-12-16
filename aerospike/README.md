@@ -11,11 +11,19 @@ This project demonstrates examples of working with Aerospike in Spring Boot usin
 - **Java 25**
 
 ## Features demonstrated
-- Working with `AerospikeRepositories`: [Settings.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/entity/Settings.java), [SettingsRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/SettingsRepository.java), [SettingsService.java](src/main/java/ru/on8off/samples/databases/aerospike/service/SettingsService.java)
-- Working with `key-value`: [KeyValuesRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/KeyValuesRepository.java)
-- Working with `counters`: [CountersRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/CountersRepository.java);
-- Working with `Spring Cache` with custom adapter for Aerospike: [AerospikeSpringCache.java](src/main/java/ru/on8off/samples/databases/aerospike/cache/AerospikeSpringCache.java), [CacheConfiguration.java](src/main/java/ru/on8off/samples/databases/aerospike/configuration/CacheConfiguration.java)
-- Using `Testcontainers` for testing ([TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/aerospike/TestcontainersConfiguration.java))
+- Working with `AerospikeRepositories`:
+  - [Settings.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/entity/Settings.java)
+  - [SettingsRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/SettingsRepository.java)
+  - [SettingsService.java](src/main/java/ru/on8off/samples/databases/aerospike/service/SettingsService.java)
+- Working with `key-value`: 
+  - [KeyValuesRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/KeyValuesRepository.java)
+- Working with `counters`:
+  - [CountersRepository.java](src/main/java/ru/on8off/samples/databases/aerospike/repository/CountersRepository.java)
+- Working with `Spring Cache` with custom adapter for Aerospike:
+  - [AerospikeSpringCache.java](src/main/java/ru/on8off/samples/databases/aerospike/cache/AerospikeSpringCache.java)
+  - [CacheConfiguration.java](src/main/java/ru/on8off/samples/databases/aerospike/configuration/CacheConfiguration.java)
+- Using `Testcontainers` for testing:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/aerospike/TestcontainersConfiguration.java)
 
 ## Run Aerospike 8 in Docker
 

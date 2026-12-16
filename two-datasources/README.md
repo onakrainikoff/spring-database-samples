@@ -11,6 +11,11 @@ This project demonstrates examples of working with two databases at one Spring B
 
 ## Features demonstrated
 
-- Manual configuration of `DataSource`, `EntityManager`, `TransactionManager` for each database : [PostgresDBConfiguration.java](src/main/java/ru/on8off/samples/databases/two/databases/configuration/PostgresDBConfiguration.java)  and [MysqlDBConfiguration.java](src/main/java/ru/on8off/samples/databases/two/databases/configuration/MysqlDBConfiguration.java); 
-- `Flyway` migrations for each database: `src/main/resources/db/migration/postgres` and `src/main/resources/db/migration/mysql`
-- `Testcontainer` for each database: [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/two/databases/service/TestcontainersConfiguration.java)
+- Manual configuration of `DataSource`, `EntityManager`, `TransactionManager` for each database:
+  - [PostgresDBConfiguration.java](src/main/java/ru/on8off/samples/databases/two/databases/configuration/PostgresDBConfiguration.java) 
+  - [MysqlDBConfiguration.java](src/main/java/ru/on8off/samples/databases/two/databases/configuration/MysqlDBConfiguration.java);
+- `Testcontainer` for each database:
+  - [TestcontainersConfiguration.java](src/test/java/ru/on8off/samples/databases/two/databases/service/TestcontainersConfiguration.java)
+- `Flyway` migrations for each database:
+  - `src/main/resources/db/migration/postgres`
+  - `src/main/resources/db/migration/mysql`

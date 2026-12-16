@@ -9,9 +9,8 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.on8off.samples.databases.mysql.repository.jpa.ElementRepository;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.Element;
-import ru.on8off.samples.databases.mysql.repository.jpa.entity.ElementGroup;
+import ru.on8off.samples.databases.mysql.repository.ElementRepository;
+import ru.on8off.samples.databases.mysql.repository.entity.Element;
 
 import java.util.List;
 import java.util.Objects;
