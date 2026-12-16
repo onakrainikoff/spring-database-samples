@@ -13,7 +13,7 @@ Examples of working with various databases in Spring Boot
 - [Redis](redis/README.md)
 - [Aerospike](aerospike/README.md)
 - [Memcached](memcached/README.md)
-- Cassandra
+- [Cassandra](cassandra/README.md)
 - ClickHouse
 - MongoDB
 - Elasticsearch
@@ -21,10 +21,6 @@ Examples of working with various databases in Spring Boot
 ## Coordination
 
 - [ZooKeeper](zookeeper/README.md)
-
-## Monitoring
-
-- Prometheus
 
 ## Other
 

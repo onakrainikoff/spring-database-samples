@@ -1,0 +1,38 @@
+spring:
+  cassandra:
+    contact-points:
+      - 127.0.0.1:9042
+    local-datacenter: datacenter1
+    keyspace-name: example_application_keyspace
+    schema-action: none
+    connection:
+      connect-timeout: 5s
+      init-query-timeout: 10s
+    request:
+      timeout: 5s
+      consistency: local_quorum
+      page-size: 100
+    config:
+      connection.pool.local.size: 4
+      connection.pool.remote.size: 1
+      connection.max-requests-per-connection: 1024
+      socket.read-timeout: 5s
+      socket.keep-alive: true
+      heartbeat.interval: 30s
+      heartbeat.timeout: 5s
+      advanced.request.warn-if-set-keyspace: false
+
+  flyway:
+    driver-class-name: com.ing.data.cassandra.jdbc.CassandraDriver
+    url: jdbc:cassandra://127.0.0.1:9042?localdatacenter=datacenter1
+    schemas:
+      - example_application_keyspace
+    default-schema: example_application_keyspace
+    create-schemas: true
+    sql-migration-suffixes:
+      - .cql
+    locations:
+      - classpath:db/migration
+    placeholders:
+      replication_factor: 1
+    baseline-on-migrate: true
