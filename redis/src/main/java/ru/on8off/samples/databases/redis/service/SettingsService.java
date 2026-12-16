@@ -18,12 +18,12 @@ public class SettingsService {
         return settingsRepository.findById(id).orElse(null);
     }
 
-    public void save(Settings settings) {
+    public Settings save(Settings settings) {
         if(settings.getCreatedAt() == null) {
             settings.setCreatedAt(Instant.now());
         }
         settings.setUpdatedAt(Instant.now());
-        settingsRepository.save(settings);
+        return settingsRepository.save(settings);
     }
 
     public void delete(String id) {
