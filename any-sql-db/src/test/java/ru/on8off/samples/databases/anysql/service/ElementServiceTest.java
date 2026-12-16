@@ -32,7 +32,7 @@ class ElementServiceTest {
     void testCRUD() throws InterruptedException {
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
-
+        // create
         var newElement = elementService.create(new Element(elementName, elementGroup));
         assertNotNull(newElement);
         assertNotNull(newElement.getId());
@@ -41,7 +41,7 @@ class ElementServiceTest {
         assertEquals(0, newElement.getVersion());
         assertEquals(elementName, newElement.getName());
         assertEquals(elementGroup, newElement.getElementGroup());
-
+        // read
         var id = newElement.getId();
         var readElement = elementService.getById(id);
         assertNotNull(readElement);
@@ -51,20 +51,25 @@ class ElementServiceTest {
         assertEquals(newElement.getVersion(), readElement.getVersion());
         assertEquals(newElement.getName(), readElement.getName());
         assertEquals(newElement.getElementGroup(), readElement.getElementGroup());
-
-        readElement.setName("Test Element - " + UUID.randomUUID());
+        // update
+        var updatingElement = new Element(readElement.getName(), readElement.getElementGroup());
+        updatingElement.setId(readElement.getId());
+        updatingElement.setCreatedAt(readElement.getCreatedAt());
+        updatingElement.setUpdatedAt(readElement.getUpdatedAt());
+        updatingElement.setVersion(readElement.getVersion());
+        updatingElement.setName("Test Element - " + UUID.randomUUID());
         Thread.sleep(100);
-        var updatedElement = elementService.update(readElement);
+        var updatedElement = elementService.update(updatingElement);
         assertNotNull(updatedElement);
         assertEquals(readElement.getId(), updatedElement.getId());
         assertEquals(readElement.getCreatedAt().toEpochMilli(), updatedElement.getCreatedAt().toEpochMilli());
-        assertTrue(readElement.getUpdatedAt().isBefore(updatedElement.getUpdatedAt()));
+        assertTrue(readElement.getUpdatedAt().toEpochMilli() < updatedElement.getUpdatedAt().toEpochMilli());
         assertTrue(readElement.getVersion() < updatedElement.getVersion());
-        assertEquals(readElement.getName(), updatedElement.getName());
-        assertEquals(readElement.getElementGroup(), updatedElement.getElementGroup());
-
+        assertNotEquals(readElement.getName(), updatedElement.getName());
+        assertEquals(updatingElement.getName(), updatedElement.getName());
+        // updating conflict
         assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementService.update(readElement));
-
+        // delete
         elementService.delete(id);
         assertNull(elementService.getById(id));
     }
