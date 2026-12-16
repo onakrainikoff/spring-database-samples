@@ -25,14 +25,14 @@ class CounterServiceTest {
         assertEquals(11, counter.getValue());
         assertNotNull(counter.getCreatedAt());
         assertNotNull(counter.getUpdatedAt());
-        assertTrue(counter.getCreatedAt().isBefore(counter.getUpdatedAt()));
+        assertTrue(counter.getCreatedAt().toEpochMilli() < counter.getUpdatedAt().toEpochMilli());
 
         Thread.sleep(100);
         counter = counterService.getCounter(key);
         assertEquals(11, counter.getValue());
         assertNotNull(counter.getCreatedAt());
         assertNotNull(counter.getUpdatedAt());
-        assertTrue(counter.getCreatedAt().isBefore(counter.getUpdatedAt()));
+        assertTrue(counter.getCreatedAt().toEpochMilli() < counter.getUpdatedAt().toEpochMilli());
 
         assertEquals(11, counterService.get(key));
 
