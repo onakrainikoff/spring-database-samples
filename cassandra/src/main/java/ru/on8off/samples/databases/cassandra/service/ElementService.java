@@ -1,7 +1,6 @@
 package ru.on8off.samples.databases.cassandra.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.cassandra.core.mapping.MapId;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
@@ -11,8 +10,6 @@ import ru.on8off.samples.databases.cassandra.repository.paged.PagedRequest;
 import ru.on8off.samples.databases.cassandra.repository.paged.PagedResult;
 
 import java.time.Instant;
-import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.UUID;
 
 import static org.springframework.data.cassandra.core.mapping.BasicMapId.id;
@@ -27,19 +24,23 @@ public class ElementService {
         return elementRepository.findById(compositeId).orElse(null);
     }
 
-    public Element create(Element newElement) {
-        return elementRepository.save(newElement);
+    public Element create(Element creating) {
+        MapId compositeId = id("elementGroupId", creating.getElementGroupId()).with("id", creating.getId());
+        if (elementRepository.existsById(compositeId)) {
+            throw new IllegalArgumentException("Entity with id=%s already exists".formatted(compositeId));
+        }
+        return elementRepository.save(creating);
     }
 
-    public Element update(Element updatedElement) {
-        MapId compositeId = id("elementGroupId", updatedElement.getElementGroupId()).with("id", updatedElement.getId());
-        Element currentElement = elementRepository.findById(compositeId)
-                .orElseThrow(() -> new NoSuchElementException("Element not found: id=" + updatedElement.getId()));
-        if(!Objects.equals(currentElement.getVersion(), updatedElement.getVersion())) {
-            throw new OptimisticLockingFailureException("Version mismatch for Element id=%s, elementGroupId=%s: expected %d, actual %d"
-                    .formatted(updatedElement.getId(),  updatedElement.getElementGroupId(), updatedElement.getVersion(), currentElement.getVersion()));
+    public Element update(Element updating) {
+        MapId compositeId = id("elementGroupId", updating.getElementGroupId()).with("id", updating.getId());
+        if (updating.getVersion() == null) {
+            throw new IllegalArgumentException("Entity 'version' must not be null for update");
         }
-        return elementRepository.save(updatedElement);
+        if (!elementRepository.existsById(compositeId)) {
+            throw new IllegalArgumentException("Entity with id=%s not exists".formatted(updating.getId()));
+        }
+        return elementRepository.save(updating);
     }
 
     public void delete(UUID groupId, UUID id) {

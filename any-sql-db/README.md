@@ -12,16 +12,16 @@ This project demonstrates examples of working with any SQL databases in Spring B
 
 ## Features demonstrated
 
-- Working with `JpaRepositories` and `Hibernate`:
+- Working with `JpaRepositories`:
   - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/ElementGroup.java)
   - [ElementGroupRepository.java](src/main/java/ru/on8off/samples/databases/anysql/repository/ElementGroupRepository.java)
   - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementGroupService.java)
   - [Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java)
   - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/anysql/repository/ElementRepository.java)
   - [ElementService.java](src/main/java/ru/on8off/samples/databases/anysql/service/ElementService.java)
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Hibernate`:
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by`Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java);
-- Optimistic locking with `@Version` managed by`Hibernate`:
+- Optimistic locking with `@Version` managed by`Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java)
 - Independent work with `JSON` and `JSON_ARRAY` types:
   - [Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java);

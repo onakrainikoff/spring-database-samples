@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import ru.on8off.samples.databases.two.databases.repository.postgres.entity.Element;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -21,7 +21,7 @@ class ElementServiceTest {
 
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var elementName = "Test Element - " + UUID.randomUUID();
         ObjectNode json = new ObjectMapper().createObjectNode();
         json.put("testField1", 1);
@@ -48,11 +48,8 @@ class ElementServiceTest {
         // update
         var updatingElement = new Element(readElement.getName(), readElement.getMetadata());
         updatingElement.setId(readElement.getId());
-        updatingElement.setCreatedAt(readElement.getCreatedAt());
-        updatingElement.setUpdatedAt(readElement.getUpdatedAt());
         updatingElement.setVersion(readElement.getVersion());
         updatingElement.setName("Test Element - " + UUID.randomUUID());
-        Thread.sleep(100);
         var updatedElement = elementService.update(updatingElement);
         assertNotNull(updatedElement);
         assertEquals(readElement.getId(), updatedElement.getId());
@@ -63,7 +60,7 @@ class ElementServiceTest {
         assertEquals(updatingElement.getName(), updatedElement.getName());
         assertNotNull(updatedElement.getMetadata());
         // updating conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementService.update(readElement));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementService.update(readElement));
         // delete
         elementService.delete(id);
         assertNull(elementService.getById(id));

@@ -1,7 +1,6 @@
 package ru.on8off.samples.databases.cassandra.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import ru.on8off.samples.databases.cassandra.repository.ElementGroupRepository;
@@ -9,8 +8,6 @@ import ru.on8off.samples.databases.cassandra.repository.entity.ElementGroup;
 import ru.on8off.samples.databases.cassandra.repository.paged.PagedRequest;
 import ru.on8off.samples.databases.cassandra.repository.paged.PagedResult;
 
-import java.util.NoSuchElementException;
-import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -22,18 +19,21 @@ public class ElementGroupService {
         return elementGroupRepository.findById(id).orElse(null);
     }
 
-    public ElementGroup create(ElementGroup newGroup) {
-        return elementGroupRepository.save(newGroup);
+    public ElementGroup create(ElementGroup creating) {
+        if (elementGroupRepository.existsById(creating.getId())) {
+            throw new IllegalArgumentException("Entity with id=%s already exists".formatted(creating.getId()));
+        }
+        return elementGroupRepository.save(creating);
     }
 
-    public ElementGroup update(ElementGroup updatedGroup) {
-        ElementGroup currentGroup = elementGroupRepository.findById(updatedGroup.getId())
-                .orElseThrow(() -> new NoSuchElementException("ElementGroup not found: id=" + updatedGroup.getId()));
-        if(!Objects.equals(currentGroup.getVersion(), updatedGroup.getVersion())) {
-            throw new OptimisticLockingFailureException("Version mismatch for ElementGroup id=%s: expected %d, actual %d"
-                    .formatted(updatedGroup.getId(), updatedGroup.getVersion(), currentGroup.getVersion()));
+    public ElementGroup update(ElementGroup updating) {
+        if (updating.getVersion() == null) {
+            throw new IllegalArgumentException("Entity 'version' must not be null for update");
         }
-        return elementGroupRepository.save(updatedGroup);
+        if (!elementGroupRepository.existsById(updating.getId())) {
+            throw new IllegalArgumentException("Entity with id=%s not exists".formatted(updating.getId()));
+        }
+        return elementGroupRepository.save(updating);
     }
 
     public void delete(UUID id){

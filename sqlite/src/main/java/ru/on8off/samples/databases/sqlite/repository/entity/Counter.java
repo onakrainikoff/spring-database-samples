@@ -4,8 +4,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.util.ClassUtils;
 
 import java.time.Instant;
 import java.util.Objects;
@@ -14,16 +16,17 @@ import java.util.Objects;
 @Table(name = "counters")
 @NoArgsConstructor
 @Getter @Setter
+@EntityListeners(AuditingEntityListener.class)
 public class Counter {
     @Id
     @Column(name = "key", nullable = false, updatable = false, length = 255)
     private String key;
 
-    @CreationTimestamp
+    @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @UpdateTimestamp
+    @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -51,13 +54,15 @@ public class Counter {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Counter counter = (Counter) o;
-        return Objects.equals(key, counter.key);
+        if (this == o) return true;
+        if (o == null) return false;
+        if (ClassUtils.getUserClass(this) != ClassUtils.getUserClass(o)) return false;
+        Counter that = (Counter) o;
+        return getKey() != null && Objects.equals(getKey(), that.getKey());
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hashCode(key);
+    public final int hashCode() {
+        return ClassUtils.getUserClass(this).hashCode();
     }
 }

@@ -3,8 +3,8 @@ package ru.on8off.samples.databases.sqlite.service;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.ElementGroupRepository;
@@ -25,7 +25,7 @@ class ElementServiceTest {
     ElementGroupRepository elementGroupRepository;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
         // create
@@ -50,11 +50,8 @@ class ElementServiceTest {
         // update
         var updatingElement = new Element(readElement.getName(), readElement.getElementGroup());
         updatingElement.setId(readElement.getId());
-        updatingElement.setCreatedAt(readElement.getCreatedAt());
-        updatingElement.setUpdatedAt(readElement.getUpdatedAt());
         updatingElement.setVersion(readElement.getVersion());
         updatingElement.setName("Test Element - " + UUID.randomUUID());
-        Thread.sleep(100);
         var updatedElement = elementService.update(updatingElement);
         assertNotNull(updatedElement);
         assertEquals(readElement.getId(), updatedElement.getId());
@@ -64,7 +61,7 @@ class ElementServiceTest {
         assertNotEquals(readElement.getName(), updatedElement.getName());
         assertEquals(updatingElement.getName(), updatedElement.getName());
         // updating conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementService.update(readElement));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementService.update(readElement));
         // delete
         elementService.delete(id);
         assertNull(elementService.getById(id));
@@ -88,7 +85,7 @@ class ElementServiceTest {
         json.put("testField2", "Test");
         element.setMetadata(json);
 
-        newElement = elementService.create(element);
+        newElement = elementService.update(element);
         assertNotNull(newElement);
         assertNotNull(newElement.getMetadata());
         assertEquals(1, newElement.getMetadata().get("testField1").asInt());

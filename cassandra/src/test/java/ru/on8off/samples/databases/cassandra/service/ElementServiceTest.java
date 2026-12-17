@@ -25,7 +25,7 @@ class ElementServiceTest {
     ElementService elementService;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD()  {
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroupId = Uuids.timeBased();
         // create
@@ -50,10 +50,8 @@ class ElementServiceTest {
         // update
         var updatingElement = new Element(readElement.getName(), readElement.getElementGroupId());
         updatingElement.setId(readElement.getId());
-        updatingElement.setUpdatedAt(readElement.getUpdatedAt());
         updatingElement.setVersion(readElement.getVersion());
         updatingElement.setName("Test Element - " + UUID.randomUUID());
-        Thread.sleep(100);
         var updatedElement = elementService.update(updatingElement);
         assertNotNull(updatedElement);
         assertEquals(readElement.getId(), updatedElement.getId());
@@ -63,7 +61,7 @@ class ElementServiceTest {
         assertNotEquals(readElement.getName(), updatedElement.getName());
         assertEquals(updatingElement.getName(), updatedElement.getName());
         // updating conflict
-        assertThrowsExactly(OptimisticLockingFailureException.class, ()-> elementService.update(readElement));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementService.update(readElement));
         // delete
         elementService.delete(elementGroupId, id);
         assertNull(elementService.getById(elementGroupId, id));
@@ -83,7 +81,7 @@ class ElementServiceTest {
         json.put("testField2", "Test");
         element.setMetadata(json);
 
-        newElement = elementService.create(element);
+        newElement = elementService.update(element);
         assertNotNull(newElement);
         assertNotNull(newElement.getMetadata());
         assertEquals(1, newElement.getMetadata().get("testField1").asInt());

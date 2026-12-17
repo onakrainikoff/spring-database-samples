@@ -4,8 +4,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.anysql.repository.ElementRepository;
@@ -26,7 +26,7 @@ class ElementGroupServiceTest {
     ElementRepository elementRepository;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var groupName = "Test Group - " + UUID.randomUUID();
         var groupType = ElementGroup.Type.TYPE1;
         // create
@@ -51,8 +51,6 @@ class ElementGroupServiceTest {
         // update
         var updatingGroup = new ElementGroup();
         updatingGroup.setId(readGroup.getId());
-        updatingGroup.setCreatedAt(readGroup.getCreatedAt());
-        updatingGroup.setUpdatedAt(readGroup.getUpdatedAt());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
         updatingGroup.setType(ElementGroup.Type.TYPE2);
@@ -67,7 +65,7 @@ class ElementGroupServiceTest {
         assertEquals(updatingGroup.getName(), updatedGroup.getName());
         assertEquals(updatingGroup.getType(), updatedGroup.getType());
         // updating conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
         // delete
         elementGroupService.delete(id);
         assertNull(elementGroupService.getById(id));
@@ -87,8 +85,8 @@ class ElementGroupServiceTest {
         var readGroup = elementGroupService.getByName(groupName);
         assertNotNull(readGroup);
         assertEquals(newGroup.getId(), readGroup.getId());
-        assertEquals(newGroup.getCreatedAt(), readGroup.getCreatedAt());
-        assertEquals(newGroup.getUpdatedAt(), readGroup.getUpdatedAt());
+        assertEquals(newGroup.getCreatedAt().toEpochMilli(), readGroup.getCreatedAt().toEpochMilli());
+        assertEquals(newGroup.getUpdatedAt().toEpochMilli(), readGroup.getUpdatedAt().toEpochMilli());
         assertEquals(newGroup.getVersion(), readGroup.getVersion());
         assertEquals(newGroup.getName(), readGroup.getName());
         assertEquals(newGroup.getType(), readGroup.getType());

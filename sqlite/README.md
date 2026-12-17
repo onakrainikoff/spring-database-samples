@@ -18,9 +18,9 @@ This project demonstrates examples of working with SQLite in Spring Boot.
   - [Element.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/Element.java)
   - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/ElementRepository.java)
   - [ElementService.java](src/main/java/ru/on8off/samples/databases/sqlite/service/ElementService.java)
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by Hibernate:
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by `Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/BaseEntity.java)
-- Optimistic locking with `@Version` managed by Hibernate:
+- Optimistic locking with `@Version` managed by `Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/BaseEntity.java)
 - Working with `json` type:
   - [Element.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/Element.java)

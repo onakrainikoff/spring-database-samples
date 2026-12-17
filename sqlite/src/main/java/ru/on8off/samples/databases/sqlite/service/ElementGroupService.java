@@ -1,12 +1,10 @@
 package ru.on8off.samples.databases.sqlite.service;
 
 import io.github.perplexhub.rsql.RSQLJPASupport;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.ElementGroupRepository;
@@ -14,7 +12,6 @@ import ru.on8off.samples.databases.sqlite.repository.entity.ElementGroup;
 import ru.on8off.samples.databases.sqlite.repository.projections.ElementGroupSummary;
 
 import java.util.List;
-import java.util.Objects;
 
 @Service
 @Transactional(readOnly = true)
@@ -45,18 +42,28 @@ public class ElementGroupService {
     }
 
     @Transactional
-    public ElementGroup create(ElementGroup newGroup) {
-        return elementGroupRepository.save(newGroup);
+    public ElementGroup create(ElementGroup creating) {
+        if (creating.getId() != null) {
+            throw new IllegalArgumentException("Entity 'id' must be null for create, but actually id=%s".formatted(creating.getId()));
+        }
+        if (creating.getVersion() != null) {
+            throw new IllegalArgumentException("Entity 'version' must be null for create, but actually version=%s".formatted(creating.getVersion()));
+        }
+        return elementGroupRepository.save(creating);
     }
 
-    @Transactional()
-    public ElementGroup update(ElementGroup updatedGroup) {
-        ElementGroup currentGroup = elementGroupRepository.findById(updatedGroup.getId())
-                .orElseThrow(() -> new EntityNotFoundException("ElementGroup not found: id=" + updatedGroup.getId()));
-        if(!Objects.equals(currentGroup.getVersion(), updatedGroup.getVersion())) {
-            throw new ObjectOptimisticLockingFailureException(ElementGroup.class, updatedGroup.getId());
+    @Transactional
+    public ElementGroup update(ElementGroup updating) {
+        if (updating.getId() == null) {
+            throw new IllegalArgumentException("Entity 'id' must not be null for update");
         }
-        return elementGroupRepository.saveAndFlush(updatedGroup);
+        if (updating.getVersion() == null) {
+            throw new IllegalArgumentException("Entity 'version' must not be null for update");
+        }
+        ElementGroup current = elementGroupRepository.findById(updating.getId())
+                .orElseThrow(() -> new IllegalArgumentException("Entity with id=%s not exists".formatted(updating.getId())));
+        updating.setCreatedAt(current.getCreatedAt());
+        return elementGroupRepository.save(updating);
     }
 
     @Transactional

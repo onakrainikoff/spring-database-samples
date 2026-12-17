@@ -8,10 +8,12 @@ import lombok.ToString;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.redis.core.RedisHash;
 import org.springframework.data.redis.core.TimeToLive;
+import org.springframework.util.ClassUtils;
 
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 
 @Getter @Setter @NoArgsConstructor @ToString
@@ -35,5 +37,19 @@ public class Settings {
         this.id = id;
         this.properties = properties;
         this.ttl = ttlSec;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null) return false;
+        if (ClassUtils.getUserClass(this) != ClassUtils.getUserClass(o)) return false;
+        Settings that = (Settings) o;
+        return getId() != null && Objects.equals(getId(), that.getId());
+    }
+
+    @Override
+    public final int hashCode() {
+        return ClassUtils.getUserClass(this).hashCode();
     }
 }

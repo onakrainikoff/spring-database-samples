@@ -29,7 +29,7 @@ class KeyValueServiceTest {
         assertNotNull(newKeyValue.getCreatedAt());
         assertNotNull(newKeyValue.getUpdatedAt());
         assertNotNull(newKeyValue.getExpiresAt());
-        assertTrue(newKeyValue.getExpiresAt().isAfter(newKeyValue.getUpdatedAt()));
+        assertTrue(newKeyValue.getExpiresAt().toEpochMilli() > newKeyValue.getUpdatedAt().toEpochMilli());
         assertNotNull(newKeyValue.getValue());
         var newKeyValueData = objectMapper.treeToValue(newKeyValue.getValue(), new TypeReference<Map<String, Integer>>() {});
         assertEquals(data, newKeyValueData);
@@ -38,8 +38,8 @@ class KeyValueServiceTest {
         var updatedKeyValue = keyValueService.put(key, objectMapper.valueToTree(updatedData), 60);
         assertNotNull(updatedKeyValue);
         assertEquals(newKeyValue.getCreatedAt().toEpochMilli(), updatedKeyValue.getCreatedAt().toEpochMilli());
-        assertTrue(newKeyValue.getUpdatedAt().isBefore(updatedKeyValue.getUpdatedAt()));
-        assertTrue(newKeyValue.getExpiresAt().isBefore(updatedKeyValue.getExpiresAt()));
+        assertTrue(newKeyValue.getUpdatedAt().toEpochMilli() < updatedKeyValue.getUpdatedAt().toEpochMilli());
+        assertTrue(newKeyValue.getExpiresAt().toEpochMilli() < updatedKeyValue.getExpiresAt().toEpochMilli());
         assertNotNull(updatedKeyValue.getValue());
         var updatedKeyValueData = objectMapper.treeToValue(updatedKeyValue.getValue(), new TypeReference<Map<String, Integer>>() {});
         assertEquals(updatedData, updatedKeyValueData);

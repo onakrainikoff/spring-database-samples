@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import ru.on8off.samples.databases.two.databases.repository.mysql.entity.Settings;
 
 import java.util.Map;
@@ -17,7 +17,7 @@ class SettingsServiceTest {
     SettingsService settingsService;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var properties = Map.of("property1", "1");
         // create
         var newSettings = settingsService.create(new Settings(properties));
@@ -41,10 +41,7 @@ class SettingsServiceTest {
         // update
         var updatingSettings = new Settings(Map.of("property1", "1", "property2", "2"));
         updatingSettings.setId(readSettings.getId());
-        updatingSettings.setCreatedAt(readSettings.getCreatedAt());
-        updatingSettings.setUpdatedAt(readSettings.getUpdatedAt());
         updatingSettings.setVersion(readSettings.getVersion());
-        Thread.sleep(100);
         var updatedSettings = settingsService.update(updatingSettings);
         assertNotNull(updatedSettings);
         assertEquals(readSettings.getId(), updatedSettings.getId());
@@ -54,7 +51,7 @@ class SettingsServiceTest {
         assertNotEquals(readSettings.getProperties(), updatedSettings.getProperties());
         assertEquals(updatingSettings.getProperties(), updatedSettings.getProperties());
         // update conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> settingsService.update(readSettings));
+        assertThrows(OptimisticLockingFailureException.class, ()-> settingsService.update(readSettings));
         // delete
         settingsService.delete(id);
         assertNull(settingsService.getById(id));

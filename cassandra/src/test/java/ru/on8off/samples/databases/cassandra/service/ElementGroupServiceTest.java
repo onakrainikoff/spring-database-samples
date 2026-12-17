@@ -22,7 +22,7 @@ class ElementGroupServiceTest {
     ElementGroupService elementGroupService;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var groupName = "Test Group - " + UUID.randomUUID();
         var groupType = ElementGroup.Type.TYPE1;
         // create
@@ -47,7 +47,6 @@ class ElementGroupServiceTest {
         // update
         var updatingGroup = new ElementGroup();
         updatingGroup.setId(readGroup.getId());
-        updatingGroup.setUpdatedAt(readGroup.getUpdatedAt());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
         updatingGroup.setType(ElementGroup.Type.TYPE2);
@@ -62,7 +61,7 @@ class ElementGroupServiceTest {
         assertEquals(updatingGroup.getName(), updatedGroup.getName());
         assertEquals(updatingGroup.getType(), updatedGroup.getType());
         // updating conflict
-        assertThrowsExactly(OptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
         // delete
         elementGroupService.delete(id);
         assertNull(elementGroupService.getById(id));

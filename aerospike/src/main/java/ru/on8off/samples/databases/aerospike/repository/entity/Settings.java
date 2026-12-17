@@ -8,10 +8,12 @@ import org.springframework.data.aerospike.annotation.Expiration;
 import org.springframework.data.aerospike.mapping.Document;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.Version;
+import org.springframework.util.ClassUtils;
 
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 
 @Getter @Setter @NoArgsConstructor @ToString
@@ -39,5 +41,19 @@ public class Settings {
         this.id = id;
         this.properties = properties;
         this.ttl = ttlSec;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null) return false;
+        if (ClassUtils.getUserClass(this) != ClassUtils.getUserClass(o)) return false;
+        Settings that = (Settings) o;
+        return getId() != null && Objects.equals(getId(), that.getId());
+    }
+
+    @Override
+    public final int hashCode() {
+        return ClassUtils.getUserClass(this).hashCode();
     }
 }

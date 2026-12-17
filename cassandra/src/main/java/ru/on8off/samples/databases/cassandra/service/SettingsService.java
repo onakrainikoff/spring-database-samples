@@ -20,7 +20,7 @@ public class SettingsService {
     public Settings create(Settings newSettings) {
         Settings settings = settingsRepository.create(newSettings);
         if (settings == null) {
-            throw new IllegalArgumentException("Settings with id=%s already exists".formatted(newSettings.getId()));
+            throw new IllegalArgumentException("Entity with id=%s already exists".formatted(newSettings.getId()));
         }
         return settings;
     }
@@ -28,7 +28,7 @@ public class SettingsService {
     public Settings update(Settings updatedSettings) {
         Settings settings = settingsRepository.update(updatedSettings);
         if (settings == null) {
-            throw new IllegalArgumentException("Settings with id=%s not exists".formatted(updatedSettings.getId()));
+            throw new IllegalArgumentException("Entity with id=%s not exists".formatted(updatedSettings.getId()));
         }
         return settings;
     }

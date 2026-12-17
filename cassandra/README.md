@@ -18,13 +18,13 @@ This project demonstrates examples of working with Cassandra in Spring Boot usin
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
   - [ElementRepository.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/ElementRepository.java)
   - [ElementService.java](src/main/java/ru/on8off/samples/databases/cassandra/service/ElementService.java)
-- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by `Spring Data Cassandra`:
+- Automatic population `createdAt` and `updatedAt` timestamp fields of record with managing by `Spring Data`:
   - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
-- Optimistic locking with `@Version` managed by `Spring Data Cassandra`:
+- Optimistic locking with `@Version` managed by `Spring Data`:
   - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
-- Working with Cassandra-specific data types: `map` and `set`:
+- Working with Cassandra-specific data types: `map` and `list`:
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
 - Working with `Pagination`:
   - [PagedRequest.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/PagedRequest.java)

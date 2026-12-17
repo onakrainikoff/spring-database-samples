@@ -16,7 +16,7 @@ class SettingsServiceTest {
     SettingsService settingsService;
 
     @Test
-    void testCRUD() throws InterruptedException {
+    void testCRUD() {
         var properties = Map.of("p1", "1");
         // create
         var newSettings = settingsService.create(new Settings(properties));
@@ -36,7 +36,6 @@ class SettingsServiceTest {
         // update
         var updatingSettings = new Settings(readSettings.getProperties());
         updatingSettings.setId(readSettings.getId());
-        updatingSettings.setUpdatedAt(readSettings.getUpdatedAt());
         updatingSettings.setProperties(Map.of("p1", "2"));
         var updatedSettings = settingsService.update(updatingSettings);
         assertNotNull(updatedSettings);

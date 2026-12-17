@@ -19,23 +19,26 @@ public class SettingsService {
     }
 
     @Transactional
-    public Settings create(Settings newSettings) {
-        return settingsRepository.create(newSettings);
+    public Settings create(Settings creating) {
+        if (creating.getId() != null) {
+            throw new IllegalArgumentException("Entity 'id' must be null for create, but actually id=%s".formatted(creating.getId()));
+        }
+        return settingsRepository.create(creating);
     }
 
     @Transactional
-    public Settings update(Settings updatedSettings) {
-        if (settingsRepository.getForUpdate(updatedSettings.getId()) == null) {
-            throw new IllegalArgumentException("Settings not found: id=" + updatedSettings.getId());
+    public Settings update(Settings updating) {
+        if (settingsRepository.getForUpdate(updating.getId()) == null) {
+            throw new IllegalArgumentException("Entity with id=%s not exists".formatted(updating.getId()));
         }
-        return settingsRepository.update(updatedSettings);
+        return settingsRepository.update(updating);
     }
 
     @Transactional
     public Settings getAndUpdate(Long id, Function<Settings, Settings> updatedSupplier) {
         Settings current = settingsRepository.getForUpdate(id);
         if (current == null) {
-            throw new IllegalArgumentException("Settings not found: id=" + id);
+           throw new IllegalArgumentException("Entity with id=%s not exists".formatted(id));
         }
         Settings updated = updatedSupplier.apply(current);
         return settingsRepository.update(updated);

@@ -3,8 +3,8 @@ package ru.on8off.samples.databases.sqlite.service;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.annotation.Rollback;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.ElementRepository;
@@ -49,8 +49,6 @@ class ElementGroupServiceTest {
         // update
         var updatingGroup = new ElementGroup();
         updatingGroup.setId(readGroup.getId());
-        updatingGroup.setCreatedAt(readGroup.getCreatedAt());
-        updatingGroup.setUpdatedAt(readGroup.getUpdatedAt());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
         updatingGroup.setType(ElementGroup.ElementGroupType.TYPE2);
@@ -65,7 +63,7 @@ class ElementGroupServiceTest {
         assertEquals(updatingGroup.getName(), updatedGroup.getName());
         assertEquals(updatingGroup.getType(), updatedGroup.getType());
         // updating conflict
-        assertThrowsExactly(ObjectOptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
+        assertThrows(OptimisticLockingFailureException.class, ()-> elementGroupService.update(readGroup));
         // delete
         elementGroupService.delete(id);
         assertNull(elementGroupService.getById(id));
