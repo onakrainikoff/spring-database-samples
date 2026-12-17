@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import ru.on8off.samples.databases.postgresql.repository.entity.ElementGroup;
-import ru.on8off.samples.databases.postgresql.repository.entity.ElementGroupType;
 import ru.on8off.samples.databases.postgresql.repository.projection.ElementGroupSummary;
 
 import java.util.List;
@@ -17,7 +16,7 @@ public interface ElementGroupRepository extends JpaRepository<ElementGroup, Long
     ElementGroup findElementGroupByName(String name);
 
     @Query("select g from ElementGroup g where  g.type = :type")
-    List<ElementGroup> findElementGroupsByType(@Param("type") ElementGroupType elementGroupType);
+    List<ElementGroup> findElementGroupsByType(@Param("type") ElementGroup.Type elementGroupType);
 
     @Query("""
             SELECT new ru.on8off.samples.databases.postgresql.repository.projection.ElementGroupSummary(

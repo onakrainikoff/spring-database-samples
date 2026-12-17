@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.mysql.repository.ElementRepository;
 import ru.on8off.samples.databases.mysql.repository.entity.Element;
 import ru.on8off.samples.databases.mysql.repository.entity.ElementGroup;
-import ru.on8off.samples.databases.mysql.repository.entity.ElementGroupType;
 import ru.on8off.samples.databases.mysql.repository.projection.ElementGroupSummary;
 
 import java.util.UUID;
@@ -29,7 +28,7 @@ class ElementGroupServiceTest {
     @Test
     void testCRUD() {
         var groupName = "Test Group - " + UUID.randomUUID();
-        var groupType = ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
         // create
         var newGroup = elementGroupService.create(new ElementGroup(groupName, groupType));
         assertNotNull(newGroup);
@@ -56,7 +55,7 @@ class ElementGroupServiceTest {
         updatingGroup.setUpdatedAt(readGroup.getUpdatedAt());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
-        updatingGroup.setType(ElementGroupType.TYPE2);
+        updatingGroup.setType(ElementGroup.Type.TYPE2);
         var updatedGroup = elementGroupService.update(updatingGroup);
         assertNotNull(updatedGroup);
         assertEquals(readGroup.getId(), updatedGroup.getId());
@@ -79,7 +78,7 @@ class ElementGroupServiceTest {
     @Rollback
     void testGetters(){
         var groupName = "Test Group - " + UUID.randomUUID();
-        var groupType = ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
 
         var newGroup = elementGroupService.create(new ElementGroup(groupName, groupType));
         assertNotNull(newGroup);
@@ -105,7 +104,7 @@ class ElementGroupServiceTest {
     @Rollback
     void testFind(){
         var groupName = "Test Group for find - " + UUID.randomUUID();
-        var groupType = ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
 
         var filter = "name=like='Test Group for find - '";
         var page = elementGroupService.find(filter, Pageable.ofSize(5));
@@ -137,7 +136,7 @@ class ElementGroupServiceTest {
     @Rollback
     void testProjections(){
         var groupName = "Test Group for find - " + UUID.randomUUID();
-        var groupType = ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
         var group = elementGroupService.create(new ElementGroup(groupName, groupType));
 
         var groupsStatistic = elementGroupService.getGroupsStatistic();

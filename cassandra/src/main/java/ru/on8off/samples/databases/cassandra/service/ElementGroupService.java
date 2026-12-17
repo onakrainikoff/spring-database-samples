@@ -6,8 +6,8 @@ import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Service;
 import ru.on8off.samples.databases.cassandra.repository.ElementGroupRepository;
 import ru.on8off.samples.databases.cassandra.repository.entity.ElementGroup;
-import ru.on8off.samples.databases.cassandra.repository.entity.PagedRequest;
-import ru.on8off.samples.databases.cassandra.repository.entity.PagedResult;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedRequest;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedResult;
 
 import java.util.NoSuchElementException;
 import java.util.Objects;

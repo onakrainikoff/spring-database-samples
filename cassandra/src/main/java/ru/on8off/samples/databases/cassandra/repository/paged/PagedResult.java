@@ -1,4 +1,4 @@
-package ru.on8off.samples.databases.cassandra.repository.entity;
+package ru.on8off.samples.databases.cassandra.repository.paged;
 
 import org.springframework.data.cassandra.core.query.CassandraPageRequest;
 import org.springframework.data.domain.Slice;

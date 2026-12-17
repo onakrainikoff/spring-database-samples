@@ -24,10 +24,10 @@ public class ElementGroup extends BaseEntity<Long> {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
-    private ElementGroupType type;
+    private Type type;
 
 
-    public enum ElementGroupType {
+    public enum Type {
         TYPE1,
         TYPE2
     }

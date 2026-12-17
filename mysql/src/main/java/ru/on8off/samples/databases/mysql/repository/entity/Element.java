@@ -8,8 +8,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 
 @Entity
@@ -28,11 +33,15 @@ public class Element extends BaseEntity<Long> {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "metadata", columnDefinition = "json", nullable = false)
-    private JsonNode metadata = JsonNodeFactory.instance.objectNode();
+    private ObjectNode metadata = JsonNodeFactory.instance.objectNode();
+
+    @JdbcTypeCode(SqlTypes.JSON_ARRAY)
+    @Column(name = "tags", columnDefinition = "json", nullable = false)
+    private List<String> tags = new ArrayList<>();
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "tags", columnDefinition = "json", nullable = false)
-    private String[] tags = new String[]{};
+    @Column(columnDefinition = "json")
+    private Map<String, String> properties = new HashMap<>();
 
     public Element(String name, ElementGroup elementGroup) {
         this.name = name;

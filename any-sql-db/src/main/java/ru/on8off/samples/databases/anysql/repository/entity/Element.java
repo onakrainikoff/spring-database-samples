@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,7 +38,7 @@ public class Element extends BaseEntity<Long> {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "metadata", nullable = false)
-    private JsonNode metadata = JsonNodeFactory.instance.objectNode();
+    private ObjectNode metadata = JsonNodeFactory.instance.objectNode();
 
     @JdbcTypeCode(SqlTypes.JSON_ARRAY)
     @Column(name = "tags", nullable = false)

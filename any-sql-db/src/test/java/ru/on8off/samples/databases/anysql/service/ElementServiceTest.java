@@ -31,7 +31,7 @@ class ElementServiceTest {
     @Test
     void testCRUD() throws InterruptedException {
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         // create
         var newElement = elementService.create(new Element(elementName, elementGroup));
         assertNotNull(newElement);
@@ -79,7 +79,7 @@ class ElementServiceTest {
     @Rollback
     public void testJson(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         var element = new Element();
         element.setName(elementName);
         element.setElementGroup(elementGroup);
@@ -102,9 +102,9 @@ class ElementServiceTest {
     @Test
     @Transactional
     @Rollback
-    public void testJsonArray(){
+    public void testList(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         var element = new Element();
         element.setName(elementName);
         element.setElementGroup(elementGroup);
@@ -119,9 +119,9 @@ class ElementServiceTest {
     @Test
     @Transactional
     @Rollback
-    public void testJsonMap(){
+    public void testMap(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         var element = new Element();
         element.setName(elementName);
         element.setElementGroup(elementGroup);
@@ -138,7 +138,7 @@ class ElementServiceTest {
     @Rollback
     void testGetter(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
 
         var newElement = elementService.create(new Element(elementName, elementGroup));
         assertNotNull(newElement);
@@ -155,7 +155,7 @@ class ElementServiceTest {
     @Rollback
     void testFind(){
         var elementName = "Test Element for find - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
 
         var filter = "name=like='Test Element for find - '";
         var page = elementService.find(filter, Pageable.ofSize(5));

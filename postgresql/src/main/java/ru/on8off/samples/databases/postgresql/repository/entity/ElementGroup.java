@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.Arrays;
+
 
 @Entity
 @Table(name = "element_groups")
@@ -19,5 +21,28 @@ public class ElementGroup extends BaseEntity<Long> {
 
 
     @Column(name = "type", nullable = false)
-    private ElementGroupType type;
+    private Type type;
+
+
+    @Getter
+    public enum Type {
+        TYPE1(1),
+        TYPE2(2);
+
+        private int id;
+
+        Type(int id) {
+            this.id = id;
+        }
+
+        public static Type valueOf(Integer id){
+            if (id == null) {
+                return null;
+            }
+            return Arrays.stream(values())
+                    .filter(type -> type.id == id)
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown ElementGroupType id: " + id));
+        }
+    }
 }

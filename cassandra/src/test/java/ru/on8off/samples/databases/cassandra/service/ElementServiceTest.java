@@ -7,6 +7,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.OptimisticLockingFailureException;
 import ru.on8off.samples.databases.cassandra.repository.entity.*;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedRequest;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedResult;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -91,11 +93,11 @@ class ElementServiceTest {
     }
 
     @Test
-    public void testSet(){
+    public void testList(){
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroupId = Uuids.timeBased();
         var element = new Element(elementName, elementGroupId);
-        element.setTags(Set.of("test0", "test1"));
+        element.setTags(List.of("test0", "test1"));
         var newElement = elementService.create(element);
         assertNotNull(newElement);
         assertNotNull(newElement.getTags());

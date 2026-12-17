@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS elements (
     name text,
     metadata text,
     properties map<text, text>,
-    tags set<text>,
+    tags list<text>,
     PRIMARY KEY ((element_group_id), id)
 );
 CREATE INDEX IF NOT EXISTS idx_elements_updated_at_sai ON elements (updated_at) USING 'sai';

@@ -37,15 +37,19 @@ public class ElementGroup {
 
     @Column("type")
     @NotNull
-    private ElementGroupType type;
+    private Type type;
 
     public Instant getCreatedAt() {
         return id != null ? Instant.ofEpochMilli(Uuids.unixTimestamp(id)) : null;
     }
 
-    public ElementGroup(String name, ElementGroupType type) {
+    public ElementGroup(String name, Type type) {
         this.id = Uuids.timeBased();
         this.name = name;
         this.type = type;
+    }
+    public enum Type {
+        TYPE1,
+        TYPE2
     }
 }

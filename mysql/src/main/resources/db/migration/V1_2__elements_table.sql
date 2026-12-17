@@ -8,6 +8,7 @@ create table elements(
     name varchar(500) not null,
     metadata json not null default (json_object()),
     tags json not null default (json_array()),
+    properties json not null default (json_object()),
     constraint elements_to_element_groups foreign key (element_group) references element_groups(id)
 );
 create index idx_elements_name on elements (name);

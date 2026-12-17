@@ -6,6 +6,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.OptimisticLockingFailureException;
 import ru.on8off.samples.databases.cassandra.repository.entity.*;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedRequest;
+import ru.on8off.samples.databases.cassandra.repository.paged.PagedResult;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +24,7 @@ class ElementGroupServiceTest {
     @Test
     void testCRUD() throws InterruptedException {
         var groupName = "Test Group - " + UUID.randomUUID();
-        var groupType = ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
         // create
         var newGroup = elementGroupService.create(new ElementGroup(groupName, groupType));
         assertNotNull(newGroup);
@@ -48,7 +50,7 @@ class ElementGroupServiceTest {
         updatingGroup.setUpdatedAt(readGroup.getUpdatedAt());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
-        updatingGroup.setType(ElementGroupType.TYPE2);
+        updatingGroup.setType(ElementGroup.Type.TYPE2);
         var updatedGroup = elementGroupService.update(updatingGroup);
         assertNotNull(updatedGroup);
         assertEquals(readGroup.getId(), updatedGroup.getId());
@@ -70,7 +72,7 @@ class ElementGroupServiceTest {
     void testFindAll() {
         List<UUID> groupIds = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            var group = new ElementGroup("Test Group - " + i + " - "+ UUID.randomUUID(), ElementGroupType.TYPE1);
+            var group = new ElementGroup("Test Group - " + i + " - "+ UUID.randomUUID(), ElementGroup.Type.TYPE1);
             groupIds.add(elementGroupService.create(group).getId());
         }
 
@@ -94,7 +96,7 @@ class ElementGroupServiceTest {
     void testFindAllIds() {
         List<UUID> groupIds = new ArrayList<>();
         for (int i = 0; i < 15; i++) {
-            var group = new ElementGroup("Test Group - " + i + " - "+ UUID.randomUUID(), ElementGroupType.TYPE1);
+            var group = new ElementGroup("Test Group - " + i + " - "+ UUID.randomUUID(), ElementGroup.Type.TYPE1);
             groupIds.add(elementGroupService.create(group).getId());
         }
 

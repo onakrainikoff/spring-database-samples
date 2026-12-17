@@ -10,8 +10,8 @@ import org.springframework.data.cassandra.core.mapping.CassandraType;
 import org.springframework.data.cassandra.core.mapping.Column;
 import org.springframework.data.cassandra.core.mapping.PrimaryKeyColumn;
 import org.springframework.data.cassandra.core.mapping.Table;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.time.Instant;
 import java.util.*;
@@ -41,15 +41,14 @@ public class Element {
     @Column("name")
     private String name;
 
-
     @Column("metadata")
-    private JsonNode metadata = JsonNodeFactory.instance.objectNode();
+    private ObjectNode metadata = JsonNodeFactory.instance.objectNode();
 
     @Column("properties")
     private Map<String, String> properties = new HashMap<>();
 
     @Column("tags")
-    private Set<String> tags = new HashSet<>();
+    private List<String> tags = new ArrayList<>();
 
     public Instant getCreatedAt() {
         return id != null ? Instant.ofEpochMilli(Uuids.unixTimestamp(id)) : null;

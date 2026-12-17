@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.mysql.repository.ElementGroupRepository;
 import ru.on8off.samples.databases.mysql.repository.entity.ElementGroup;
-import ru.on8off.samples.databases.mysql.repository.entity.ElementGroupType;
 import ru.on8off.samples.databases.mysql.repository.projection.ElementGroupSummary;
 
 import java.util.List;
@@ -42,7 +41,7 @@ public class ElementGroupService {
     }
 
 
-    public List<ElementGroup> getByType(ElementGroupType type){
+    public List<ElementGroup> getByType(ElementGroup.Type type){
         return elementGroupRepository.findElementGroupsByType(type);
     }
 
