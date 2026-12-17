@@ -5,7 +5,7 @@ This project demonstrates examples of working with any SQL databases in Spring B
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data JPA 4.x**
+- **Spring Data JPA**
 - **RSQL JPA Specification 7.x**
 - **PostgreSQL 19, MySQL 9.7, MSSQL 2025, Oracle 23, SQLite 3.54**
 - **Java 25**

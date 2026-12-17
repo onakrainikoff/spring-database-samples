@@ -5,8 +5,8 @@ This project demonstrates examples of working with PostgreSQL in Spring Boot usi
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data JPA 4.x**
-- **Spring Data JDBC 4.x**
+- **Spring Data JPA**
+- **Spring Data JDBC**
 - **RSQL JPA Specification 7.x**
 - **PostgreSQL 19**
 - **Java 25**

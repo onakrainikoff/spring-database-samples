@@ -5,9 +5,9 @@ This project demonstrates examples of working with Redis in Spring Boot using sp
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data Redis 4.x**
+- **Spring Data Redis**
 - **Spring Cache**
-- **Redisson 4.x**
+- **Redisson**
 - **Bucket4j**
 - **Redis 8**
 - **Java 25**

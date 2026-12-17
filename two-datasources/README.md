@@ -5,7 +5,7 @@ This project demonstrates examples of working with two databases at one Spring B
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data JPA 4.x**
+- **Spring Data JPA**
 - **PostgreSQL 19, MySQL 9.7**
 - **Java 25**
 

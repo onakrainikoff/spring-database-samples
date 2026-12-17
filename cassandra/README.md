@@ -5,7 +5,7 @@ This project demonstrates examples of working with Cassandra in Spring Boot usin
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data Cassandra 4.x**
+- **Spring Data Cassandra**
 - **Cassandra 5**
 - **Java 25**
 

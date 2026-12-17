@@ -5,7 +5,7 @@ This project demonstrates examples of working with SQLite in Spring Boot.
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data JPA 4.x**
+- **Spring Data JPA**
 - **SQLite 3.54**
 - **Java 25**
 

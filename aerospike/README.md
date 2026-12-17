@@ -5,7 +5,7 @@ This project demonstrates examples of working with Aerospike in Spring Boot usin
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data Aerospike 4.x**
+- **Spring Data Aerospike**
 - **Spring Cache**
 - **Aerospike 8**
 - **Java 25**

@@ -5,8 +5,8 @@ This project demonstrates examples of working with MySQL in Spring Boot using sp
 ## Used technologies
 
 - **SpringBoot 4.x**
-- **Spring Data JPA 4.x**
-- **Spring Data JDBC 4.x**
+- **Spring Data JPA**
+- **Spring Data JDBC**
 - **RSQL JPA Specification 7.x**
 - **MySQL 9.7**
 - **Java 25**
