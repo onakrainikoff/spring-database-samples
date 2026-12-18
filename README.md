@@ -14,9 +14,9 @@ Examples of working with various databases in Spring Boot
 - [Aerospike](aerospike/README.md)
 - [Memcached](memcached/README.md)
 - [Cassandra](cassandra/README.md)
-- ClickHouse
-- MongoDB
+- [MongoDB](mongodb/README.md)
 - Elasticsearch
+- ClickHouse
 
 ## Coordination
 

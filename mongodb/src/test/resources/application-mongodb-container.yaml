@@ -1,0 +1,15 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+testcontainers:
+  mongodb:
+    image: mongo:8.0
+spring:
+  mongodb:
+    representation:
+      uuid: standard
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+flamingock:
+  enabled: true
+  throw-exception-if-cannot-obtain-lock: true

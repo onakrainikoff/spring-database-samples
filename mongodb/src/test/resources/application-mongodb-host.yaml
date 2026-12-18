@@ -1,0 +1,27 @@
+# Spring Boot Common Application Properties: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+mongo:
+  host: ${MONGO_HOST:localhost:27017}
+  db: ${MONGO_DB:app_db}
+  options: >-
+    authSource=admin&
+    replicaSet=rs0&
+    maxPoolSize=50&
+    minPoolSize=10&
+    maxIdleTimeMS=60000&
+    connectTimeoutMS=5000&
+    socketTimeoutMS=10000&
+    serverSelectionTimeoutMS=5000&
+    retryWrites=true&
+    w=majority
+spring:
+  mongodb:
+    uri: mongodb://${mongo.host}/${mongo.db}?${mongo.options}
+    representation:
+      uuid: standard
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
+flamingock:
+  enabled: true
+  throw-exception-if-cannot-obtain-lock: true
