@@ -5,8 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.test.annotation.Rollback;
-import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.ElementRepository;
 import ru.on8off.samples.databases.sqlite.repository.entity.Element;
 import ru.on8off.samples.databases.sqlite.repository.entity.ElementGroup;
@@ -26,7 +24,7 @@ class ElementGroupServiceTest {
     @Test
     void testCRUD() {
         var groupName = "Test Group - " + UUID.randomUUID();
-        var groupType = ElementGroup.ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
         // create
         var newGroup = elementGroupService.create(new ElementGroup(groupName, groupType));
         assertNotNull(newGroup);
@@ -51,7 +49,7 @@ class ElementGroupServiceTest {
         updatingGroup.setId(readGroup.getId());
         updatingGroup.setVersion(readGroup.getVersion());
         updatingGroup.setName("Test Group - " + UUID.randomUUID());
-        updatingGroup.setType(ElementGroup.ElementGroupType.TYPE2);
+        updatingGroup.setType(ElementGroup.Type.TYPE2);
         var updatedGroup = elementGroupService.update(updatingGroup);
         assertNotNull(updatedGroup);
         assertEquals(readGroup.getId(), updatedGroup.getId());
@@ -70,11 +68,9 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testGetters(){
         var groupName = "Test Group - " + UUID.randomUUID();
-        var groupType = ElementGroup.ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
 
         var newGroup = elementGroupService.create(new ElementGroup(groupName, groupType));
         assertNotNull(newGroup);
@@ -96,13 +92,12 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
-    void testFind(){
-        var groupName = "Test Group for find - " + UUID.randomUUID();
-        var groupType = ElementGroup.ElementGroupType.TYPE1;
+    void testFind() {
+        var uuid = UUID.randomUUID();
+        var groupName = "Test Group for find - %s".formatted(uuid);
+        var groupType = ElementGroup.Type.TYPE1;
 
-        var filter = "name=like='Test Group for find - '";
+        var filter = "name=like='%%- %s'".formatted(uuid);
         var page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
@@ -114,13 +109,13 @@ class ElementGroupServiceTest {
         assertEquals(1, page.getTotalElements());
         assertEquals(1, page.getTotalPages());
 
-        filter = "name=like='Test Group for find - ';type=in=('TYPE2')";
+        filter = "name=like='%%- %s';type=in=('TYPE2')".formatted(uuid);
         page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
         assertEquals(0, page.getTotalPages());
 
-        filter = "name=like='Test Group for find - ';type=in=('TYPE1','TYPE2')";
+        filter = "name=like='%%- %s';type=in=('TYPE1','TYPE2')".formatted(uuid);
         page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(1, page.getTotalElements());
@@ -128,11 +123,9 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testProjections(){
         var groupName = "Test Group for find - " + UUID.randomUUID();
-        var groupType = ElementGroup.ElementGroupType.TYPE1;
+        var groupType = ElementGroup.Type.TYPE1;
         var group = elementGroupService.create(new ElementGroup(groupName, groupType));
 
         var groupsStatistic = elementGroupService.getGroupsStatistic();

@@ -24,7 +24,7 @@ This project demonstrates examples of working with MySQL in Spring Boot using sp
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/BaseEntity.java)
 - Optimistic locking with `@Version` managed at the database level: 
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/BaseEntity.java)
-- Working with MySQL-specific data types: `json`, `json as array`:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/mysql/repository/entity/Element.java)
 - Working with `Projections`:
   - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/mysql/repository/projection/ElementGroupSummary.java)

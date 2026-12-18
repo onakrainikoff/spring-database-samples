@@ -6,8 +6,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.test.annotation.Rollback;
-import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.anysql.repository.ElementRepository;
 import ru.on8off.samples.databases.anysql.repository.entity.Element;
 import ru.on8off.samples.databases.anysql.repository.entity.ElementGroup;
@@ -72,8 +70,6 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testGetters(){
         var groupName = "Test Group - " + UUID.randomUUID();
         var groupType = ElementGroup.Type.TYPE1;
@@ -98,13 +94,12 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
-    void testFind(){
-        var groupName = "Test Group for find - " + UUID.randomUUID();
+    void testFind() {
+        var uuid = UUID.randomUUID();
+        var groupName = "Test Group for find - %s".formatted(uuid);
         var groupType = ElementGroup.Type.TYPE1;
 
-        var filter = "name=like='Test Group for find - '";
+        var filter = "name=like='%%- %s'".formatted(uuid);
         var page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
@@ -116,13 +111,13 @@ class ElementGroupServiceTest {
         assertEquals(1, page.getTotalElements());
         assertEquals(1, page.getTotalPages());
 
-        filter = "name=like='Test Group for find - ';type=in=('TYPE2')";
+        filter = "name=like='%%- %s';type=in=('TYPE2')".formatted(uuid);
         page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
         assertEquals(0, page.getTotalPages());
 
-        filter = "name=like='Test Group for find - ';type=in=('TYPE1','TYPE2')";
+        filter = "name=like='%%- %s';type=in=('TYPE1','TYPE2')".formatted(uuid);
         page = elementGroupService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(1, page.getTotalElements());
@@ -130,8 +125,6 @@ class ElementGroupServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testProjections(){
         var groupName = "Test Group for find - " + UUID.randomUUID();
         var groupType = ElementGroup.Type.TYPE1;

@@ -16,7 +16,7 @@ public interface ElementGroupRepository extends JpaRepository<ElementGroup, Long
     ElementGroup findElementGroupByName(String name);
 
     @Query("select g from ElementGroup g where  g.type = :type")
-    List<ElementGroup> findElementGroupsByType(@Param("type") ElementGroup.ElementGroupType elementGroupType);
+    List<ElementGroup> findElementGroupsByType(@Param("type") ElementGroup.Type elementGroupType);
 
     @Query("""
             SELECT new ru.on8off.samples.databases.sqlite.repository.projections.ElementGroupSummary(

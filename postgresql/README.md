@@ -24,7 +24,7 @@ This project demonstrates examples of working with PostgreSQL in Spring Boot usi
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/postgresql/repository/entity/BaseEntity.java)
 - Optimistic locking with `@Version` managed at the database level: 
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/postgresql/repository/entity/BaseEntity.java)
-- Working with PostgreSQL-specific data types such as `jsonb`, `hstore` and `array`:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/postgresql/repository/entity/Element.java)
 - Working with `Projections`:
   - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/postgresql/repository/projection/ElementGroupSummary.java)

@@ -23,7 +23,7 @@ This project demonstrates examples of working with any SQL databases in Spring B
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java);
 - Optimistic locking with `@Version` managed by`Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/BaseEntity.java)
-- Independent work with `JSON` and `JSON_ARRAY` types:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/anysql/repository/entity/Element.java);
 - Working with `Projections`: 
   - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/anysql/repository/projection/ElementGroupSummary.java)

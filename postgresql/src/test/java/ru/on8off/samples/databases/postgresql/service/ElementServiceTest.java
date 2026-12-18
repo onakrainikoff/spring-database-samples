@@ -6,9 +6,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.orm.ObjectOptimisticLockingFailureException;
-import org.springframework.test.annotation.Rollback;
-import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.postgresql.repository.ElementGroupRepository;
 import ru.on8off.samples.databases.postgresql.repository.entity.Element;
 import ru.on8off.samples.databases.postgresql.repository.entity.ElementGroup;
@@ -73,8 +70,6 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     public void testJson(){
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
@@ -98,8 +93,6 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     public void testMap(){
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
@@ -115,8 +108,6 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     public void testList(){
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
@@ -133,8 +124,6 @@ class ElementServiceTest {
 
 
     @Test
-    @Transactional
-    @Rollback
     void testGetter(){
         var elementName = "Test Element - " + UUID.randomUUID();
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
@@ -150,33 +139,33 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testFind(){
-        var elementName = "Test Element for find - " + UUID.randomUUID();
+        var uuid = UUID.randomUUID();
+        var elementName = "Test Element for find - %s".formatted(uuid);
         var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
 
-        var filter = "name=like='Test Element for find - '";
+        var filter = "name=like='%%- %s'".formatted(uuid);
         var page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
         assertEquals(0, page.getTotalPages());
 
         var element = new Element(elementName, elementGroup);
-        element.setTags(List.of("tag1"));
+        element.setTags(List.of("test0", "test1"));
+        element.setProperties(Map.of("testKey", "testValue"));
         elementService.create(element);
         page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(1, page.getTotalElements());
         assertEquals(1, page.getTotalPages());
 
-        filter = "name=like='Test Element for find - ';elementGroup.type=in=('TYPE2')";
+        filter = "name=like='%%- %s';elementGroup.type=in=('TYPE2')".formatted(uuid);
         page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
         assertEquals(0, page.getTotalPages());
 
-        filter = "name=like='Test Element for find - ';elementGroup.type=in=('TYPE1','TYPE2')";
+        filter = "name=like='%%- %s';elementGroup.type=in=('TYPE1','TYPE2')".formatted(uuid);
         page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(1, page.getTotalElements());

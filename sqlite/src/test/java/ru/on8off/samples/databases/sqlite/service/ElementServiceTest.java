@@ -5,8 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.data.domain.Pageable;
-import org.springframework.test.annotation.Rollback;
-import org.springframework.transaction.annotation.Transactional;
 import ru.on8off.samples.databases.sqlite.repository.ElementGroupRepository;
 import ru.on8off.samples.databases.sqlite.repository.entity.Element;
 import ru.on8off.samples.databases.sqlite.repository.entity.ElementGroup;
@@ -27,7 +25,7 @@ class ElementServiceTest {
     @Test
     void testCRUD() {
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         // create
         var newElement = elementService.create(new Element(elementName, elementGroup));
         assertNotNull(newElement);
@@ -68,11 +66,9 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     public void testJson(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
         var element = new Element();
         element.setName(elementName);
         element.setElementGroup(elementGroup);
@@ -94,11 +90,9 @@ class ElementServiceTest {
 
 
     @Test
-    @Transactional
-    @Rollback
     void testGetter(){
         var elementName = "Test Element - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
 
         var newElement = elementService.create(new Element(elementName, elementGroup));
         assertNotNull(newElement);
@@ -111,13 +105,12 @@ class ElementServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testFind(){
-        var elementName = "Test Element for find - " + UUID.randomUUID();
-        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.ElementGroupType.TYPE1));
+        var uuid = UUID.randomUUID();
+        var elementName = "Test Element for find - %s".formatted(uuid);
+        var elementGroup = elementGroupRepository.save(new ElementGroup("Test Group - " + UUID.randomUUID(), ElementGroup.Type.TYPE1));
 
-        var filter = "name=like='Test Element for find - '";
+        var filter = "name=like='%%- %s'".formatted(uuid);
         var page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
@@ -130,13 +123,13 @@ class ElementServiceTest {
         assertEquals(1, page.getTotalElements());
         assertEquals(1, page.getTotalPages());
 
-        filter = "name=like='Test Element for find - ';elementGroup.type=in=('TYPE2')";
+        filter = "name=like='%%- %s';elementGroup.type=in=('TYPE2')".formatted(uuid);
         page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(0, page.getTotalElements());
         assertEquals(0, page.getTotalPages());
 
-        filter = "name=like='Test Element for find - ';elementGroup.type=in=('TYPE1','TYPE2')";
+        filter = "name=like='%%- %s';elementGroup.type=in=('TYPE1','TYPE2')".formatted(uuid);
         page = elementService.find(filter, Pageable.ofSize(5));
         assertNotNull(page);
         assertEquals(1, page.getTotalElements());

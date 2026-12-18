@@ -23,13 +23,8 @@ public class Settings {
     private String id;
     private Instant createdAt = Instant.now();
     private Instant updatedAt;
-
-    @Version
-    private Integer version;
-
     @Expiration
     private Long ttl = 0L;
-
     private Map<String, String> properties = new HashMap<>();
 
     public Settings(String id, Map<String, String> properties) {

@@ -24,8 +24,12 @@ This project demonstrates examples of working with MongoDB in Spring Boot using 
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mongodb/repository/entity/BaseEntity.java)
 - Optimistic locking with `@Version` managed by `Spring Data Mongodb`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/mongodb/repository/entity/BaseEntity.java)
-- Working with `Map`, `Set`, `List`, `JSON` data types:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/mongodb/repository/entity/Element.java)
+- Working with `@DocumentReference`:
+  - [Element.java](src/main/java/ru/on8off/samples/databases/mongodb/repository/entity/Element.java)
+- Working with `Embedding`:
+  - [ElementItem.java](src/main/java/ru/on8off/samples/databases/mongodb/repository/entity/ElementItem.java)
 - Working with `Dynamic filtering` and `Pagination`:
   - [ElementGroupService.java](src/main/java/ru/on8off/samples/databases/mongodb/service/ElementGroupService.java)
   - [ElementService.java](src/main/java/ru/on8off/samples/databases/mongodb/service/ElementService.java)

@@ -37,7 +37,7 @@ public class ElementGroupService {
     }
 
 
-    public List<ElementGroup> getByType(ElementGroup.ElementGroupType type){
+    public List<ElementGroup> getByType(ElementGroup.Type type){
         return elementGroupRepository.findElementGroupsByType(type);
     }
 

@@ -29,7 +29,6 @@ class SettingsServiceTest {
         assertNotNull(newSettings.getId());
         assertNotNull(newSettings.getCreatedAt());
         assertNotNull(newSettings.getUpdatedAt());
-        assertEquals(1, newSettings.getVersion());
         assertEquals(properties, newSettings.getProperties());
         // read
         var readSettings = settingsService.get(settingsId);
@@ -42,7 +41,6 @@ class SettingsServiceTest {
         var updatingSettings = new Settings(settingsId, Map.of("p1", "2"));
         updatingSettings.setCreatedAt(readSettings.getCreatedAt());
         updatingSettings.setUpdatedAt(readSettings.getUpdatedAt());
-        updatingSettings.setVersion(readSettings.getVersion());
         Thread.sleep(100);
         var updatedSettings = settingsService.save(updatingSettings);
         assertNotNull(updatedSettings);
@@ -50,8 +48,6 @@ class SettingsServiceTest {
         assertEquals(readSettings.getCreatedAt().toEpochMilli(), updatedSettings.getCreatedAt().toEpochMilli());
         assertTrue(readSettings.getUpdatedAt().toEpochMilli() < updatedSettings.getUpdatedAt().toEpochMilli());
         assertNotEquals(readSettings.getProperties(), updatedSettings.getProperties());
-        // updating conflict
-        assertThrowsExactly(OptimisticLockingFailureException.class, ()->  settingsService.save(readSettings));
         // ttl
         updatedSettings.setTtl(10L);
         settingsService.save(updatedSettings);

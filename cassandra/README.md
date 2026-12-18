@@ -24,7 +24,7 @@ This project demonstrates examples of working with Cassandra in Spring Boot usin
 - Optimistic locking with `@Version` managed by `Spring Data`:
   - [ElementGroup.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/ElementGroup.java)
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
-- Working with Cassandra-specific data types: `map` and `list`:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/Element.java)
 - Working with `Pagination`:
   - [PagedRequest.java](src/main/java/ru/on8off/samples/databases/cassandra/repository/entity/PagedRequest.java)

@@ -3,8 +3,6 @@ package ru.on8off.samples.databases.sqlite.service;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.Rollback;
-import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
@@ -57,8 +55,6 @@ class KeyValueServiceTest {
     }
 
     @Test
-    @Transactional
-    @Rollback
     void testExpirationAndDeleteExpired() throws InterruptedException {
         var key = "test.key." + UUID.randomUUID();
         keyValueService.put(key, objectMapper.valueToTree(Map.of("test3", 3)), null);

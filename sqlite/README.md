@@ -22,7 +22,7 @@ This project demonstrates examples of working with SQLite in Spring Boot.
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/BaseEntity.java)
 - Optimistic locking with `@Version` managed by `Spring Data`:
   - [BaseEntity.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/BaseEntity.java)
-- Working with `json` type:
+- Storing `Map`, `List`, `JsonNode` fields:
   - [Element.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/entity/Element.java)
 - Working with `Projections`:
   - [ElementGroupSummary.java](src/main/java/ru/on8off/samples/databases/sqlite/repository/projections/ElementGroupSummary.java)
